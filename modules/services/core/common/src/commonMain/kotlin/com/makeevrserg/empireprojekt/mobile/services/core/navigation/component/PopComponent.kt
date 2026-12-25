@@ -7,7 +7,11 @@ interface PopComponent {
 
     fun pop()
 
-    class Model(canPop: Boolean, popAction: () -> Unit) {
-        val popActionOrNull = popAction.takeIf { canPop }
+    fun interface OnPopCallback {
+        operator fun invoke()
+    }
+
+    class Model(canPop: Boolean, onPopCallback: OnPopCallback) {
+        val popActionOrNull: (() -> Unit)? = if (canPop) onPopCallback::invoke else null
     }
 }

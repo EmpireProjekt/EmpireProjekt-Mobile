@@ -26,7 +26,7 @@ internal class DefaultWearRootComponent(
         initialConfiguration = WearRootConfiguration.Main,
         serializer = serializersModule.serializer(),
         handleBackButton = true,
-        childFactory = wearRootComponentModule::createRootChild
+        childFactory = wearRootComponentModule::buildRootChild
     )
 
     override fun openStatuses() {

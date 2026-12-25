@@ -28,9 +28,6 @@ internal fun NavChipComposable(
 @Composable
 private fun NavChipPreview() {
     AdaptThemeFadeComposable {
-        NavChipComposable(
-            text = "Statuses",
-            onClick = {}
-        )
+        NavChipComposable(text = "Statuses", onClick = {})
     }
 }

@@ -16,7 +16,7 @@ internal class UrlStatusExecutor(
     private suspend fun checkOnce(force: Boolean, state: State) {
         if (state == State.LOADING && !force) return
         Message.NowLoading.run(::dispatch)
-        val response = urlStatusRepository.isActive().getOrNull() ?: false
+        val response = urlStatusRepository.fetchActivity().getOrNull() ?: false
         if (response) {
             Message.Available.run(::dispatch)
         } else {

@@ -25,6 +25,7 @@ kotlin {
         }
         androidMain.dependencies {
             implementation(libs.google.horologist.datalayer)
+            implementation(libs.klibs.mikro.core)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))

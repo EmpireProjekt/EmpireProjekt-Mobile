@@ -19,9 +19,7 @@ internal class DefaultWebViewComponent(
     override val eventFlow: SharedFlow<WebViewComponent.Event> = _eventFlow.asSharedFlow()
 
     private val scope = coroutineScope()
-    private val backCallback = BackCallback {
-        scope.launch { _eventFlow.emit(WebViewComponent.Event.BackPressed) }
-    }
+    private val backCallback = BackCallback { scope.launch { _eventFlow.emit(WebViewComponent.Event.BackPressed) } }
 
     override fun onAction(action: WebViewComponent.Action) {
         when (action) {

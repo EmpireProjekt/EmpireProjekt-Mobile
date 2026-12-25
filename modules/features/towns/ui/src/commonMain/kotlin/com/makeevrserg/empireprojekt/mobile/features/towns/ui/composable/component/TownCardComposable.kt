@@ -54,14 +54,8 @@ internal fun TownCardComposable(
     val timeFormatter: TimeFormatter = JvmTimeFormatter()
     Column(
         modifier = Modifier
-            .astraCard(
-                color = MaterialTheme.colors.primary,
-                shape = RoundedCornerShape(AppTheme.dimens.XS)
-            )
-            .padding(
-                vertical = AppTheme.dimens.XS,
-                horizontal = AppTheme.dimens.S
-            ),
+            .astraCard(color = MaterialTheme.colors.primary, shape = RoundedCornerShape(AppTheme.dimens.XS))
+            .padding(vertical = AppTheme.dimens.XS, horizontal = AppTheme.dimens.S),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -122,10 +116,7 @@ internal fun TownCardComposable(
         OptionInfoComposable(
             text = TR.strings.towns_details_created_label.asComposableString(),
             endText = remember {
-                timeFormatter.format(
-                    instant = Instant.fromEpochMilliseconds(registered),
-                    format = "dd.MM.yyyy"
-                )
+                timeFormatter.format(instant = Instant.fromEpochMilliseconds(registered), format = "dd.MM.yyyy")
             },
             modifier = Modifier.fillMaxWidth()
         )

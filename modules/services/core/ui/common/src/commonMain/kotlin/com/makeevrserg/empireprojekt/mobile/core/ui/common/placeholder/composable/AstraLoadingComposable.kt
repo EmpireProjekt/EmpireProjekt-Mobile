@@ -47,10 +47,7 @@ private fun AstraLoadingSegmentComposable(
             .size(size)
             .padding(2.dp)
             .scale(visibility.coerceIn(minimumValue = 0f, maximumValue = 1f))
-            .background(
-                color = color,
-                shape = RoundedCornerShape(2.dp)
-            )
+            .background(color = color, shape = RoundedCornerShape(2.dp))
     )
 }
 

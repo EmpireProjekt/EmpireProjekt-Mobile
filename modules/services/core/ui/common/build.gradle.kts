@@ -52,7 +52,7 @@ kotlin {
                 implementation(kotlin("test"))
                 implementation(kotlin("test-junit"))
                 implementation(libs.androidx.compose.ui.test.manifest)
-                implementation(libs.jetbrains.compose.ui.test)
+                implementation(libs.jetbrains.compose.test.ui)
                 implementation(libs.tests.espresso.core)
                 implementation(libs.tests.robolectric)
             }
@@ -61,8 +61,5 @@ kotlin {
 }
 
 tasks.withType<Test>().configureEach {
-    jvmArgs(
-        "--add-exports=java.base/jdk.internal.access=ALL-UNNAMED",
-        "--add-opens=java.base/java.io=ALL-UNNAMED"
-    )
+    jvmArgs("--add-exports=java.base/jdk.internal.access=ALL-UNNAMED", "--add-opens=java.base/java.io=ALL-UNNAMED")
 }

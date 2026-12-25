@@ -39,8 +39,9 @@ kotlin {
         getByName("androidMain") {
             dependencies {
                 implementation(libs.androidx.core)
-                implementation(libs.androidx.core.ktx)
+                implementation(libs.androidx.ktx.core)
                 implementation(libs.google.accompanist.systemuicontroller)
+                implementation(libs.klibs.mikro.core)
             }
         }
     }

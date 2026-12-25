@@ -4,10 +4,7 @@ import android.view.ViewGroup
 import android.webkit.WebView
 
 internal fun WebView.applyAstraSettings() {
-    layoutParams = ViewGroup.LayoutParams(
-        ViewGroup.LayoutParams.MATCH_PARENT,
-        ViewGroup.LayoutParams.MATCH_PARENT
-    )
+    layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
     settings.javaScriptEnabled = true
     settings.useWideViewPort = true
     settings.allowFileAccess = true

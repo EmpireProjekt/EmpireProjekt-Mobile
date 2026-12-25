@@ -16,21 +16,21 @@ class DefaultRatingUsersModule(
     private val coreModule: CoreModule
 ) : RatingUsersModule {
 
-    override fun createRatingUsersComponent(
+    override fun buildRatingUsersComponent(
         componentContext: ComponentContext,
         onShowUserRatingsCallback: RatingUsersComponent.OnShowUserRatingsCallback
     ): RatingUsersComponent {
         return DefaultRatingUsersComponent(
             componentContext = componentContext,
             onShowUserRatingsCallback = onShowUserRatingsCallback,
-            createRatingUsersFeature = { filterProvider ->
+            ratingUsersFeatureFactory = RatingUsersFeature.Factory { filterProvider ->
                 RatingUsersFeature(
                     ratingRepository = ratingRepository,
                     filterProvider = filterProvider,
                     dispatchers = coreModule.dispatchers
                 )
             },
-            createFilterFeature = {
+            filterFeatureFactory = FilterFeature.Factory {
                 FilterFeature(
                     ratingsFilterStorageValue = RatingsFilterStorageValue(
                         settings = coreModule.settings,

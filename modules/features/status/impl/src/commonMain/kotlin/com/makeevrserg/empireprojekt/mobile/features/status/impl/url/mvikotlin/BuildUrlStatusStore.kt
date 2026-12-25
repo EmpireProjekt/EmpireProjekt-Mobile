@@ -9,7 +9,7 @@ import com.makeevrserg.empireprojekt.mobile.features.status.impl.url.api.UrlStat
 import com.makeevrserg.empireprojekt.mobile.features.status.impl.url.api.UrlStatusStore.Message
 import com.makeevrserg.empireprojekt.mobile.features.status.impl.url.api.UrlStatusStore.State
 
-internal fun createUrlStatusStore(
+internal fun buildUrlStatusStore(
     storeFactory: StoreFactory,
     urlStatusRepository: UrlStatusRepository
 ): UrlStatusStore {

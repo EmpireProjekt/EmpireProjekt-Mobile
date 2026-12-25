@@ -27,32 +27,27 @@ class CheckStatusWork(
     private val rootStatusComponent: RootStatusComponent
         get() = rootModule.statusModule.rootStatusComponent
 
-    private suspend fun sendStatus() {
-        coroutineScope {
-            val messages = rootStatusComponent.statusComponents.map { statusComponent ->
-                launch(Dispatchers.Main) { statusComponent.checkStatus() }
-                val model = statusComponent.model.value
-                Status(
-                    title = model.title.toString(applicationContext),
-                    isLoading = model.isLoading,
-                    status = when (model.status) {
-                        UrlStatusState.LoadingStatus.LOADING -> Status.LoadingStatus.LOADING
-                        UrlStatusState.LoadingStatus.SUCCESS -> Status.LoadingStatus.SUCCESS
-                        UrlStatusState.LoadingStatus.ERROR -> Status.LoadingStatus.ERROR
-                    }
-                )
-            }
-            wearMessengerModule.wearMessageProducer.produce(
-                message = STATUS_WEAR_MESSAGE,
-                value = messages
-            )
-        }
-    }
-
     override suspend fun doWork(): Result {
         return coroutineScope {
             Log.d(TAG, "doWork: ")
-            launch { sendStatus() }
+            launch {
+                coroutineScope {
+                    val messages = rootStatusComponent.statusComponents.map { statusComponent ->
+                        launch(Dispatchers.Main) { statusComponent.checkStatus() }
+                        val model = statusComponent.model.value
+                        Status(
+                            title = model.title.toString(applicationContext),
+                            isLoading = model.isLoading,
+                            status = when (model.status) {
+                                UrlStatusState.LoadingStatus.LOADING -> Status.LoadingStatus.LOADING
+                                UrlStatusState.LoadingStatus.SUCCESS -> Status.LoadingStatus.SUCCESS
+                                UrlStatusState.LoadingStatus.ERROR -> Status.LoadingStatus.ERROR
+                            }
+                        )
+                    }
+                    wearMessengerModule.wearMessageProducer.produce(message = STATUS_WEAR_MESSAGE, value = messages)
+                }
+            }
             Result.success()
         }
     }

@@ -29,9 +29,7 @@ fun Modifier.placeholder(
             visible = visible,
             color = color,
             shape = shape,
-            highlight = PlaceholderHighlight.shimmer(
-                highlightColor = highlightColor
-            )
+            highlight = PlaceholderHighlight.shimmer(highlightColor = highlightColor)
         )
     )
 }

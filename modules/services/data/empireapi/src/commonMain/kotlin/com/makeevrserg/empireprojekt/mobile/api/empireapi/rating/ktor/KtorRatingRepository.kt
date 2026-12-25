@@ -4,6 +4,7 @@ import com.makeevrserg.empireprojekt.mobile.api.empireapi.rating.model.UserRatin
 import com.makeevrserg.empireprojekt.mobile.features.rating.api.api.RatingRepository
 import com.makeevrserg.empireprojekt.mobile.features.rating.api.model.Rating
 import com.makeevrserg.empireprojekt.mobile.features.rating.api.model.RatingUser
+import com.makeevrserg.empireprojekt.mobile.features.rating.api.model.RatingUserId
 import com.makeevrserg.empireprojekt.mobile.features.rating.api.model.RatingsFilter
 import com.makeevrserg.empireprojekt.mobile.services.core.model.PagedData
 import io.ktor.client.HttpClient
@@ -45,7 +46,7 @@ internal class KtorRatingRepository(
             parameter("page", page)
             parameter("size", size)
             contentType(ContentType.Application.Json)
-            setBody(UserRatingsRequest(id = userId))
+            setBody(UserRatingsRequest(id = RatingUserId(userId)))
         }.body()
     }
 }

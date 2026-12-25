@@ -54,9 +54,6 @@ fun PlayerHeadBoxComposable(uuid: String, modifier: Modifier = Modifier) {
 @Composable
 private fun PlayerHeadBoxPreview() {
     AdaptThemeFadeComposable {
-        PlayerHeadBoxComposable(
-            uuid = "069a79f4-44e9-4726-a5be-fca90e38aaf5",
-            modifier = Modifier.size(64.dp)
-        )
+        PlayerHeadBoxComposable(uuid = "069a79f4-44e9-4726-a5be-fca90e38aaf5", modifier = Modifier.size(64.dp))
     }
 }

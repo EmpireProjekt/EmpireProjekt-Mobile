@@ -19,16 +19,12 @@ import ru.astrainteractive.klibs.paging.state.isLoading
 internal class DefaultRatingUsersComponent(
     componentContext: ComponentContext,
     private val onShowUserRatingsCallback: RatingUsersComponent.OnShowUserRatingsCallback,
-    createRatingUsersFeature: (RatingUsersFeature.FilterProvider) -> RatingUsersFeature,
-    createFilterFeature: () -> FilterFeature
+    ratingUsersFeatureFactory: RatingUsersFeature.Factory,
+    filterFeatureFactory: FilterFeature.Factory
 ) : RatingUsersComponent,
     ComponentContext by componentContext {
-    private val filterFeature = instanceKeeper.getOrCreate {
-        createFilterFeature.invoke()
-    }
-    private val ratingUsersFeature = instanceKeeper.getOrCreate {
-        createRatingUsersFeature.invoke(filterFeature)
-    }
+    private val filterFeature = instanceKeeper.getOrCreate { filterFeatureFactory.invoke() }
+    private val ratingUsersFeature = instanceKeeper.getOrCreate { ratingUsersFeatureFactory.invoke(filterFeature) }
     override val model: StateFlow<RatingUsersState> = combineStates(
         flow1 = filterFeature.filterStateFlow,
         flow2 = ratingUsersFeature.state,

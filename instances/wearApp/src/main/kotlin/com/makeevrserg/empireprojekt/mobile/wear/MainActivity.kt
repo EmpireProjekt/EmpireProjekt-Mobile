@@ -17,7 +17,7 @@ class MainActivity : ComponentActivity() {
         val splashScreen = installSplashScreen()
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        val rootComponent = wearRootModule.wearRootComponentModule.createRootComponent(
+        val rootComponent = wearRootModule.wearRootComponentModule.buildRootComponent(
             componentContext = defaultComponentContext()
         )
         setContent {

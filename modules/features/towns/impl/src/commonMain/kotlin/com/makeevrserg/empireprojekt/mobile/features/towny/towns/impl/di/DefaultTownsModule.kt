@@ -15,10 +15,10 @@ import ru.astrainteractive.klibs.mikro.core.coroutines.propagateCancellationExce
 import ru.astrainteractive.klibs.paging.data.PagedListDataSource
 
 class DefaultTownsModule(
-    private val townRepository: TownRepository,
-    private val coreModule: CoreModule
+    townRepository: TownRepository,
+    coreModule: CoreModule
 ) : TownsModule {
-    private fun createTownsFeature(): TownsFeature {
+    private val townsFeatureFactory = TownsFeature.Factory {
         val townsFilterStorageValue = TownsFilterStorageValue(
             settings = coreModule.settings,
             key = "towns_filter_storage_key",
@@ -37,18 +37,12 @@ class DefaultTownsModule(
                     }.propagateCancellationException()
                 }
             },
-            initialFilterFactory = { townsFilterStorageValue.cachedValue }
-        )
-        return TownsFeature(
-            pagingCollector = pagingCollector,
             townsFilterStorageValue = townsFilterStorageValue
         )
+        TownsFeature(pagingCollector = pagingCollector, townsFilterStorageValue = townsFilterStorageValue)
     }
 
-    override fun createTownsComponent(componentContext: ComponentContext): TownsComponent {
-        return DefaultTownsComponent(
-            componentContext = componentContext,
-            createTownsFeature = ::createTownsFeature
-        )
+    override fun buildTownsComponent(componentContext: ComponentContext): TownsComponent {
+        return DefaultTownsComponent(componentContext = componentContext, townsFeatureFactory = townsFeatureFactory)
     }
 }

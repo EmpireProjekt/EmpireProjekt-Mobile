@@ -15,10 +15,8 @@ import com.arkivanov.decompose.value.Value
 
 // Copy from https://github.com/joreilly/Confetti
 
-private fun Any.buildKey(): String = "${this::class.simpleName}_${hashCode().toString(radix = 36)}"
-
-private fun ChildStack<*, *>.resolveConfigurationKeys(): Set<String> {
-    return items.mapTo(HashSet()) { item -> item.configuration.buildKey() }
+private fun buildKey(configuration: Any): String {
+    return "${configuration::class.simpleName}_${configuration.hashCode().toString(radix = 36)}"
 }
 
 @Composable
@@ -26,7 +24,7 @@ private fun RetainStatesComposable(
     holder: SaveableStateHolder,
     stack: ChildStack<*, *>
 ) {
-    val currentKeys = stack.resolveConfigurationKeys()
+    val currentKeys = stack.items.mapTo(HashSet()) { item -> buildKey(item.configuration) }
     val knownKeys = remember(holder) { HashSet(currentKeys) }
 
     DisposableEffect(
@@ -64,7 +62,7 @@ private fun <C : Any, T : Any> SwipeToDismissBoxComposable(
         hasBackground = background != null
     ) { isBackground ->
         val child = background?.takeIf { isBackground } ?: active
-        holder.SaveableStateProvider(child.configuration.buildKey()) {
+        holder.SaveableStateProvider(buildKey(child.configuration)) {
             content.invoke(child)
         }
     }

@@ -51,24 +51,23 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.retryWhen
 
 private val EmptyContent: @Composable ModalBottomSheetScope.() -> Unit = {
-    BModalBottomSheetContentComposable { Box(Modifier) }
+    BModalBottomSheetContentComposable(scope = this) { Box(Modifier) }
 }
 
 @Composable
-private fun ModalBottomSheetScope.BModalBottomSheetContentComposable(
+private fun BModalBottomSheetContentComposable(
+    scope: ModalBottomSheetScope,
     modifier: Modifier = Modifier,
     background: Color = Color(color = 0xFF1E1E1E),
     horizontalPadding: Dp = 24.dp,
     content: @Composable BottomSheetScope.() -> Unit
 ) {
-    Scrim()
-    Sheet(
+    scope.Scrim()
+    scope.Sheet(
         modifier = modifier
             .padding(top = 12.dp)
             .statusBarsPadding()
-            .padding(
-                WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal).asPaddingValues()
-            )
+            .padding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal).asPaddingValues())
             .shadow(4.dp, RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
             .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp))
             .background(background)
@@ -97,48 +96,43 @@ private suspend fun <T> withRetry(block: suspend () -> T): T {
         .first()
 }
 
-private fun <C : Any> ModalBottomSheetState.selectTransition(instance: C?): SheetTransition<C> {
+private fun <C : Any> selectTransition(state: ModalBottomSheetState, instance: C?): SheetTransition<C> {
     if (instance == null) {
-        val isExpanded = currentDetent == SheetDetent.FullyExpanded
+        val isExpanded = state.currentDetent == SheetDetent.FullyExpanded
         return if (isExpanded) SheetTransition.Close else SheetTransition.Unhandled
     }
-    if (currentDetent != SheetDetent.Hidden) return SheetTransition.Unhandled
-    val isExpanding = targetDetent == SheetDetent.FullyExpanded
+    if (state.currentDetent != SheetDetent.Hidden) return SheetTransition.Unhandled
+    val isExpanding = state.targetDetent == SheetDetent.FullyExpanded
     return if (isExpanding) SheetTransition.Open(instance) else SheetTransition.CloseAndOpen(instance)
 }
 
-private fun <C : Any> ModalBottomSheetState.buildTransitionFlow(instance: C?): Flow<SheetTransition<C>> {
-    return snapshotFlow { selectTransition(instance) }
+private fun <C : Any> buildTransitionFlow(state: ModalBottomSheetState, instance: C?): Flow<SheetTransition<C>> {
+    return snapshotFlow { selectTransition(state, instance) }
 }
 
-private fun ModalBottomSheetState.isFullyHidden(): Boolean {
-    val isTargetHidden = targetDetent == SheetDetent.Hidden
-    val isCurrentHidden = currentDetent == SheetDetent.Hidden
-    return isTargetHidden && isCurrentHidden && isIdle
-}
-
-private suspend fun <C : Any> ModalBottomSheetState.applyTransition(
+private suspend fun <C : Any> applyTransition(
+    state: ModalBottomSheetState,
     transition: SheetTransition<C>,
     childContent: MutableState<@Composable ModalBottomSheetScope.() -> Unit>,
     content: @Composable ModalBottomSheetScope.(C) -> Unit
 ) {
     when (transition) {
         SheetTransition.Close -> {
-            withRetry { animateTo(SheetDetent.Hidden) }
+            withRetry { state.animateTo(SheetDetent.Hidden) }
             childContent.value = EmptyContent
-            jumpTo(SheetDetent.Hidden)
+            state.jumpTo(SheetDetent.Hidden)
         }
 
         is SheetTransition.CloseAndOpen<C> -> {
             withRetry {
-                animateTo(SheetDetent.Hidden)
-                animateTo(SheetDetent.FullyExpanded)
+                state.animateTo(SheetDetent.Hidden)
+                state.animateTo(SheetDetent.FullyExpanded)
             }
             childContent.value = { content.invoke(this, transition.instance) }
         }
 
         is SheetTransition.Open<C> -> {
-            animateTo(SheetDetent.FullyExpanded)
+            state.animateTo(SheetDetent.FullyExpanded)
             childContent.value = { content.invoke(this, transition.instance) }
         }
 
@@ -157,12 +151,14 @@ fun <C : Any> ModalBottomSheetSlotComposable(
     val currentOnDismiss by rememberUpdatedState(onDismiss)
     val currentContent by rememberUpdatedState(content)
 
-    val modalSheetState = rememberModalBottomSheetState(
-        initialDetent = initialDetent
-    )
+    val modalSheetState = rememberModalBottomSheetState(initialDetent = initialDetent)
 
     LaunchedEffect(modalSheetState) {
-        snapshotFlow { modalSheetState.isFullyHidden() }
+        snapshotFlow {
+            val isTargetHidden = modalSheetState.targetDetent == SheetDetent.Hidden
+            val isCurrentHidden = modalSheetState.currentDetent == SheetDetent.Hidden
+            isTargetHidden && isCurrentHidden && modalSheetState.isIdle
+        }
             .distinctUntilChanged()
             .drop(1)
             .collect { isHidden ->
@@ -175,9 +171,10 @@ fun <C : Any> ModalBottomSheetSlotComposable(
         modalSheetState,
         childContent.value
     ) {
-        modalSheetState.buildTransitionFlow(instance)
+        buildTransitionFlow(modalSheetState, instance)
             .onEach { transition ->
-                modalSheetState.applyTransition(
+                applyTransition(
+                    state = modalSheetState,
                     transition = transition,
                     childContent = childContent,
                     content = currentContent
@@ -185,10 +182,7 @@ fun <C : Any> ModalBottomSheetSlotComposable(
             }
             .collect()
     }
-    ModalBottomSheet(
-        state = modalSheetState,
-        content = { childContent.value.invoke(this) }
-    )
+    ModalBottomSheet(state = modalSheetState, content = { childContent.value.invoke(this) })
 }
 
 @Composable

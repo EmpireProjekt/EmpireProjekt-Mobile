@@ -5,9 +5,9 @@ import com.makeevrserg.empireprojekt.mobile.wear.messenger.api.root.component.We
 import com.makeevrserg.empireprojekt.mobile.wear.messenger.api.root.model.WearRootConfiguration
 
 interface WearRootComponentModule {
-    fun createRootComponent(componentContext: ComponentContext): WearRootComponent
+    fun buildRootComponent(componentContext: ComponentContext): WearRootComponent
 
-    fun createRootChild(
+    fun buildRootChild(
         configuration: WearRootConfiguration,
         componentContext: ComponentContext
     ): WearRootComponent.Child

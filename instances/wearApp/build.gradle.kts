@@ -89,10 +89,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         debug {
             isDebuggable = true
@@ -125,7 +122,7 @@ configure<ApplicationAndroidComponentsExtension> {
 }
 
 dependencies {
-    debugImplementation(libs.wear.tiles.tooling)
+    debugImplementation(libs.wear.tooling.tiles)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.wear.foundation)
     implementation(libs.androidx.compose.wear.material)
@@ -133,8 +130,8 @@ dependencies {
     implementation(libs.decompose.compose)
     implementation(libs.decompose.core)
     implementation(libs.google.gms.services.wearable)
-    implementation(libs.google.horologist.datalayer.phone)
-    implementation(libs.google.horologist.datalayer.watch)
+    implementation(libs.google.horologist.phone.datalayer)
+    implementation(libs.google.horologist.watch.datalayer)
     implementation(libs.google.horologist.tiles)
     implementation(libs.jetbrains.compose.foundation)
     implementation(libs.jetbrains.compose.material)
@@ -156,8 +153,8 @@ dependencies {
     implementation(libs.wear.complications.datasource.ktx)
     implementation(libs.wear.glance.tiles)
     implementation(libs.wear.tiles)
-    implementation(libs.wear.tiles.material)
-    implementation(libs.wear.tiles.tooling.preview)
+    implementation(libs.wear.material.tiles)
+    implementation(libs.wear.preview.tooling.tiles)
     implementation(libs.wear.tooling.preview)
     implementation(projects.modules.features.root.api)
     implementation(projects.modules.features.root.impl)

@@ -71,10 +71,7 @@ private fun RatingsFilterCardSelectedPreview() {
     AdaptThemeFadeComposable(composeTheme = ComposeTheme.DARK) {
         Box(modifier = Modifier.background(MaterialTheme.colors.primaryVariant)) {
             RatingsFilterCardComposable(
-                filter = RatingsFilter(
-                    nameSort = LocalSortOrder.ASC,
-                    lastUpdatedSort = LocalSortOrder.DESC
-                ),
+                filter = RatingsFilter(nameSort = LocalSortOrder.ASC, lastUpdatedSort = LocalSortOrder.DESC),
                 onLastUpdateSortClick = {},
                 onNameSortClick = {},
                 onRatingSortClick = {},

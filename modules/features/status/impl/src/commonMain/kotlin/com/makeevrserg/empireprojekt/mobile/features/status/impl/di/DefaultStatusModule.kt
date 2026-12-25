@@ -10,7 +10,7 @@ import com.makeevrserg.empireprojekt.mobile.features.status.impl.url.api.UrlStat
 import com.makeevrserg.empireprojekt.mobile.features.status.impl.url.component.DefaultUrlStatusComponent
 import com.makeevrserg.empireprojekt.mobile.features.status.impl.url.ktor.KtorMinecraftStatusRepository
 import com.makeevrserg.empireprojekt.mobile.features.status.impl.url.ktor.KtorUrlStatusRepository
-import com.makeevrserg.empireprojekt.mobile.features.status.impl.url.mvikotlin.createUrlStatusStore
+import com.makeevrserg.empireprojekt.mobile.features.status.impl.url.mvikotlin.buildUrlStatusStore
 import com.makeevrserg.empireprojekt.mobile.services.core.di.CoreModule
 
 class DefaultStatusModule(
@@ -25,36 +25,36 @@ class DefaultStatusModule(
         )
         DefaultRootStatusComponent(
             statusComponents = listOf(
-                createUrlStatusComponent(
+                buildUrlStatusComponent(
                     title = "empireprojekt.ru",
-                    urlStatusRepository = createUrlStatusRepository("https://empireprojekt.ru"),
+                    urlStatusRepository = buildUrlStatusRepository("https://empireprojekt.ru"),
                     storeFactory = storeFactory
                 ),
-                createUrlStatusComponent(
+                buildUrlStatusComponent(
                     title = "astrainteractive.ru",
-                    urlStatusRepository = createUrlStatusRepository("https://astrainteractive.ru"),
+                    urlStatusRepository = buildUrlStatusRepository("https://astrainteractive.ru"),
                     storeFactory = storeFactory
                 ),
-                createUrlStatusComponent(
+                buildUrlStatusComponent(
                     title = "Dev: AstraLearner",
-                    urlStatusRepository = createUrlStatusRepository(
+                    urlStatusRepository = buildUrlStatusRepository(
                         "http://astralearner.empireprojekt.ru:8081/dictionaries/7"
                     ),
                     storeFactory = storeFactory
                 ),
-                createUrlStatusComponent(
+                buildUrlStatusComponent(
                     title = "Prod: AstraLearner",
-                    urlStatusRepository = createUrlStatusRepository(
+                    urlStatusRepository = buildUrlStatusRepository(
                         "http://astralearner.empireprojekt.ru:8081/dictionaries/7"
                     ),
                     storeFactory = storeFactory
                 ),
-                createUrlStatusComponent(
+                buildUrlStatusComponent(
                     title = "Prod: EmpireApi",
-                    urlStatusRepository = createUrlStatusRepository("https://empireapi.astrainteractive.ru/status"),
+                    urlStatusRepository = buildUrlStatusRepository("https://empireapi.astrainteractive.ru/status"),
                     storeFactory = storeFactory
                 ),
-                createUrlStatusComponent(
+                buildUrlStatusComponent(
                     title = "Empire SMP",
                     urlStatusRepository = minecraftStatusRepository,
                     storeFactory = storeFactory
@@ -63,7 +63,7 @@ class DefaultStatusModule(
         )
     }
 
-    private fun createUrlStatusRepository(url: String): UrlStatusRepository {
+    private fun buildUrlStatusRepository(url: String): UrlStatusRepository {
         return KtorUrlStatusRepository(
             url = url,
             httpClient = coreModule.httpClient,
@@ -71,17 +71,14 @@ class DefaultStatusModule(
         )
     }
 
-    private fun createUrlStatusComponent(
+    private fun buildUrlStatusComponent(
         title: String,
         urlStatusRepository: UrlStatusRepository,
         storeFactory: StoreFactory
     ): UrlStatusComponent {
         return DefaultUrlStatusComponent(
             title = title,
-            urlStatusStore = createUrlStatusStore(
-                storeFactory = storeFactory,
-                urlStatusRepository = urlStatusRepository
-            )
+            urlStatusStore = buildUrlStatusStore(storeFactory = storeFactory, urlStatusRepository = urlStatusRepository)
         )
     }
 }

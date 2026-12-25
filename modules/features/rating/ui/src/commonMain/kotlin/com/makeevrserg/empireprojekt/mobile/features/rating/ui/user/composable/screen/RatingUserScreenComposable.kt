@@ -13,6 +13,7 @@ import com.makeevrserg.empireprojekt.mobile.core.ui.theme.composable.AdaptThemeF
 import com.makeevrserg.empireprojekt.mobile.core.ui.theme.model.ComposeTheme
 import com.makeevrserg.empireprojekt.mobile.features.rating.api.model.Rating
 import com.makeevrserg.empireprojekt.mobile.features.rating.api.model.RatingUser
+import com.makeevrserg.empireprojekt.mobile.features.rating.api.model.RatingUserId
 import com.makeevrserg.empireprojekt.mobile.features.rating.api.user.model.RatingUserState
 import com.makeevrserg.empireprojekt.mobile.features.rating.ui.user.composable.component.RatingUserWidgetComposable
 import com.makeevrserg.empireprojekt.mobile.features.rating.ui.userlist.composable.component.RatingUserShimmerWidgetComposable
@@ -30,10 +31,7 @@ internal fun RatingUserScreenComposable(
     Scaffold(
         modifier = modifier,
         topBar = {
-            AstraCenterAlignedTopAppBarComposable(
-                title = model.reviewedUserName,
-                onBackClick = onBack
-            )
+            AstraCenterAlignedTopAppBarComposable(title = model.reviewedUserName, onBackClick = onBack)
         }
     ) { contentPadding ->
         PagingLazyColumnComposable(
@@ -85,7 +83,7 @@ private fun ratingUserPreviewModel(
 @Suppress("MagicNumber")
 private fun ratingUserPreviewItems(): List<Rating> {
     val reviewer = RatingUser(
-        id = 2,
+        id = RatingUserId(2),
         minecraftUUID = "uuid-2",
         minecraftName = "cinnamonrein",
         lastUpdated = 1706549308031,
@@ -93,7 +91,7 @@ private fun ratingUserPreviewItems(): List<Rating> {
         ratingVotes = 3
     )
     val reviewed = RatingUser(
-        id = 1,
+        id = RatingUserId(1),
         minecraftUUID = "uuid-1",
         minecraftName = "RomaRoman",
         lastUpdated = 1706549308031,

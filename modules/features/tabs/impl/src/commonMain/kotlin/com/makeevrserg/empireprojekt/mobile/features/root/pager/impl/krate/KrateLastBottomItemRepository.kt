@@ -14,10 +14,7 @@ internal class KrateLastBottomItemRepository(settings: Settings) : LastBottomIte
         factory = { PagerBottomBarItem.Menu },
         saver = { item -> settings[KEY] = item.ordinal },
         loader = {
-            PagerBottomBarItem.entries.getOrElse(
-                index = settings[KEY] ?: 0,
-                defaultValue = { PagerBottomBarItem.Menu }
-            )
+            PagerBottomBarItem.entries.getOrElse(index = settings[KEY] ?: 0, defaultValue = { PagerBottomBarItem.Menu })
         }
     ).asStateFlowMutableKrate()
 

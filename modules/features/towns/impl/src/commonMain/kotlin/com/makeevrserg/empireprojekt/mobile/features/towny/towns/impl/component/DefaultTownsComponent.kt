@@ -12,11 +12,9 @@ import ru.astrainteractive.klibs.mikro.core.util.next
 @Suppress("TooManyFunctions")
 internal class DefaultTownsComponent(
     componentContext: ComponentContext,
-    createTownsFeature: () -> TownsFeature
+    townsFeatureFactory: TownsFeature.Factory
 ) : TownsComponent, ComponentContext by componentContext {
-    private val townsFeature = instanceKeeper.getOrCreate {
-        createTownsFeature.invoke()
-    }
+    private val townsFeature = instanceKeeper.getOrCreate { townsFeatureFactory.invoke() }
     override val model: StateFlow<TownsState>
         get() = townsFeature.model
 

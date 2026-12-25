@@ -50,8 +50,5 @@ internal fun Material3ThemeAdaptComposable(colors: AstraColors, content: @Compos
         surfaceContainerLow = defaultColorScheme.surfaceContainerLow,
         surfaceContainerLowest = defaultColorScheme.surfaceContainerLowest
     )
-    androidx.compose.material3.MaterialTheme(
-        colorScheme = colorScheme,
-        content = content
-    )
+    androidx.compose.material3.MaterialTheme(colorScheme = colorScheme, content = content)
 }

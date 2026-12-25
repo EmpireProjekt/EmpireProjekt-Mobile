@@ -76,9 +76,7 @@ internal fun PingScreenComposable(
     model: PingComponent.Model,
     modifier: Modifier = Modifier
 ) {
-    Scaffold(
-        modifier = modifier.background(MaterialTheme.colors.primaryVariant)
-    ) {
+    Scaffold(modifier = modifier.background(MaterialTheme.colors.primaryVariant)) {
         ScalingLazyColumn(
             modifier = Modifier.fillMaxSize(),
             autoCentering = AutoCenteringParams(itemIndex = 0)

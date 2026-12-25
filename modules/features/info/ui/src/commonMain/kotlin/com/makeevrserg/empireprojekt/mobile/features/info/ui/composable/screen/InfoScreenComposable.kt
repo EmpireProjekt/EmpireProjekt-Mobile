@@ -128,10 +128,7 @@ fun InfoScreenComposable(
 
             item {
                 OptionSectionComposable(section = OptionSectionContent(links)) { linkModel ->
-                    LinkWidgetComposable(
-                        linkModel = linkModel,
-                        onClick = { onLinkClick.invoke(linkModel.url) }
-                    )
+                    LinkWidgetComposable(linkModel = linkModel, onClick = { onLinkClick.invoke(linkModel.url) })
                 }
             }
             item {

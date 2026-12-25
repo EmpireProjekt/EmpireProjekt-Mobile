@@ -16,15 +16,8 @@ import com.makeevrserg.empireprojekt.mobile.core.ui.common.webview.composable.As
 import com.makeevrserg.empireprojekt.mobile.core.ui.theme.theme.AppTheme
 import com.makeevrserg.empireprojekt.mobile.features.webview.api.component.WebViewComponent
 import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.onEach
-
-private fun popOrGoBack(webView: WebView?, webViewComponent: WebViewComponent) {
-    if (webView?.canGoBack() == false) {
-        webViewComponent.onAction(WebViewComponent.Action.CantGoBack)
-    } else {
-        webView?.goBack()
-    }
-}
 
 @Composable
 fun AndroidWebViewComposable(
@@ -34,9 +27,12 @@ fun AndroidWebViewComposable(
     var webView by remember { mutableStateOf<WebView?>(null) }
     LaunchedEffect(webViewComponent) {
         webViewComponent.eventFlow
-            .onEach { event ->
-                when (event) {
-                    WebViewComponent.Event.BackPressed -> popOrGoBack(webView, webViewComponent)
+            .filterIsInstance<WebViewComponent.Event.BackPressed>()
+            .onEach { _ ->
+                if (webView?.canGoBack() == false) {
+                    webViewComponent.onAction(WebViewComponent.Action.CantGoBack)
+                } else {
+                    webView?.goBack()
                 }
             }
             .collect()

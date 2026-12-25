@@ -98,10 +98,7 @@ fun VotesScreenComposable(
             .background(MaterialTheme.colors.primaryVariant)
             .padding(horizontal = AppTheme.dimens.S),
         topBar = {
-            AstraCenterAlignedTopAppBarComposable(
-                title = "ГОЛОСОВАНИЕ",
-                onBackClick = onPop
-            )
+            AstraCenterAlignedTopAppBarComposable(title = "ГОЛОСОВАНИЕ", onBackClick = onPop)
         }
     ) { scaffoldPadding ->
         Column(modifier = Modifier.padding(scaffoldPadding)) {
@@ -156,9 +153,6 @@ fun VotesScreenComposable(
 @Preview
 private fun VotesScreenComponentPreview() {
     AdaptThemeFadeComposable {
-        VotesScreenComposable(
-            onPop = {},
-            onClick = {}
-        )
+        VotesScreenComposable(onPop = {}, onClick = {})
     }
 }

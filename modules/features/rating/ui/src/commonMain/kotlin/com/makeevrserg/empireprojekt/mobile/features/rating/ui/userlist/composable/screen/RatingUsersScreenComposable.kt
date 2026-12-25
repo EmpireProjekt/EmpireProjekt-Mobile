@@ -17,6 +17,7 @@ import com.makeevrserg.empireprojekt.mobile.core.ui.common.searchbar.model.Searc
 import com.makeevrserg.empireprojekt.mobile.core.ui.theme.composable.AdaptThemeFadeComposable
 import com.makeevrserg.empireprojekt.mobile.core.ui.theme.model.ComposeTheme
 import com.makeevrserg.empireprojekt.mobile.features.rating.api.model.RatingUser
+import com.makeevrserg.empireprojekt.mobile.features.rating.api.model.RatingUserId
 import com.makeevrserg.empireprojekt.mobile.features.rating.api.model.RatingsFilter
 import com.makeevrserg.empireprojekt.mobile.features.rating.api.userlist.model.RatingUsersState
 import com.makeevrserg.empireprojekt.mobile.features.rating.ui.userlist.composable.component.RatingUserShimmerWidgetComposable
@@ -67,10 +68,7 @@ internal fun RatingUsersScreenComposable(
                 )
             }
             items(model.items) { ratingUserModel ->
-                RatingUserWidgetComposable(
-                    model = ratingUserModel,
-                    onClick = { onUserClick.invoke(ratingUserModel) }
-                )
+                RatingUserWidgetComposable(model = ratingUserModel, onClick = { onUserClick.invoke(ratingUserModel) })
             }
             item {
                 PagingListFooterComposable(
@@ -92,7 +90,7 @@ internal fun RatingUsersScreenComposable(
 private fun ratingUsersPreviewItems(): List<RatingUser> {
     return listOf(
         RatingUser(
-            id = 1,
+            id = RatingUserId(1),
             minecraftUUID = "uuid-1",
             minecraftName = "RomaRoman",
             lastUpdated = 1706549308031,
@@ -100,7 +98,7 @@ private fun ratingUsersPreviewItems(): List<RatingUser> {
             ratingVotes = 8
         ),
         RatingUser(
-            id = 2,
+            id = RatingUserId(2),
             minecraftUUID = "uuid-2",
             minecraftName = "cinnamonrein",
             lastUpdated = 1706549308031,

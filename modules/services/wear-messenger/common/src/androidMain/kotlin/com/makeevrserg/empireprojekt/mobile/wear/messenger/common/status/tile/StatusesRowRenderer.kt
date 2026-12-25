@@ -31,12 +31,7 @@ internal class StatusesRowRenderer(
                 .setId(UUID.randomUUID().toString())
                 .setOnClick(ActionBuilders.LoadAction.Builder().build())
                 .build()
-        ).setButtonColors(
-            ButtonColors(
-                theme.surface,
-                accentColor.toArgb()
-            )
-        ).setTextContent(amount.toString()).build()
+        ).setButtonColors(ButtonColors(theme.surface, accentColor.toArgb())).setTextContent(amount.toString()).build()
     }
 
     @Suppress("MagicNumber")
@@ -48,10 +43,7 @@ internal class StatusesRowRenderer(
             .setWidth(DimensionBuilders.wrap())
             .setVerticalAlignment(LayoutElementBuilders.VERTICAL_ALIGN_CENTER)
             .addContent(
-                statusButton(
-                    amount = state.successCount,
-                    accentColor = AppTheme().astraColors.action.colorPositive
-                )
+                statusButton(amount = state.successCount, accentColor = AppTheme().astraColors.action.colorPositive)
             )
             .addContent(
                 LayoutElementBuilders.Box.Builder().setWidth(DimensionBuilders.dp(8f)).setHeight(
@@ -59,10 +51,7 @@ internal class StatusesRowRenderer(
                 ).build()
             )
             .addContent(
-                statusButton(
-                    amount = state.loadingCount,
-                    accentColor = AppTheme().astraColors.astraLogo.astraOrange
-                )
+                statusButton(amount = state.loadingCount, accentColor = AppTheme().astraColors.astraLogo.astraOrange)
             )
             .addContent(
                 LayoutElementBuilders.Box.Builder().setWidth(DimensionBuilders.dp(8f)).setHeight(
@@ -70,10 +59,8 @@ internal class StatusesRowRenderer(
                 ).build()
             )
             .addContent(
-                statusButton(
-                    amount = state.failureCount,
-                    accentColor = AppTheme().astraColors.action.colorNegative
-                )
-            ).build()
+                statusButton(amount = state.failureCount, accentColor = AppTheme().astraColors.action.colorNegative)
+            )
+            .build()
     }
 }

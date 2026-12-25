@@ -12,10 +12,7 @@ class RootRouterConfigurationTest {
 
     @Test
     fun GIVEN_rating_user_configuration_WHEN_encoded_THEN_user_id_is_a_plain_number() {
-        val configuration = RootRouter.Configuration.RatingUser(
-            userId = RatingUserId(42),
-            userName = "Steve"
-        )
+        val configuration = RootRouter.Configuration.RatingUser(userId = RatingUserId(42), userName = "Steve")
 
         val actual = Json.encodeToString(serializer, configuration)
 

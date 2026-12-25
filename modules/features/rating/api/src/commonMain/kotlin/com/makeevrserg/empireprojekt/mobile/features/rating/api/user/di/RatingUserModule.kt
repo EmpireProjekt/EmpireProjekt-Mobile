@@ -5,7 +5,7 @@ import com.makeevrserg.empireprojekt.mobile.features.rating.api.model.RatingUser
 import com.makeevrserg.empireprojekt.mobile.features.rating.api.user.component.RatingUserComponent
 
 interface RatingUserModule {
-    fun createRatingUserComponent(
+    fun buildRatingUserComponent(
         componentContext: ComponentContext,
         userId: RatingUserId,
         userName: String

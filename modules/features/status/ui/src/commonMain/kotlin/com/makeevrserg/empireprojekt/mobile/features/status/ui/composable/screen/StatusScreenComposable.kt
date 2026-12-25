@@ -93,18 +93,9 @@ private fun StatusComposableScreenPreview() {
     AdaptThemeFadeComposable {
         StatusScreenComposable(
             statusComponents = listOf(
-                PreviewUrlStatusComponent(
-                    title = "Empire Survival",
-                    status = UrlStatusState.LoadingStatus.SUCCESS
-                ),
-                PreviewUrlStatusComponent(
-                    title = "Empire Site",
-                    status = UrlStatusState.LoadingStatus.LOADING
-                ),
-                PreviewUrlStatusComponent(
-                    title = "Empire Map",
-                    status = UrlStatusState.LoadingStatus.ERROR
-                )
+                PreviewUrlStatusComponent(title = "Empire Survival", status = UrlStatusState.LoadingStatus.SUCCESS),
+                PreviewUrlStatusComponent(title = "Empire Site", status = UrlStatusState.LoadingStatus.LOADING),
+                PreviewUrlStatusComponent(title = "Empire Map", status = UrlStatusState.LoadingStatus.ERROR)
             ),
             onThemeClick = {},
             onInfoClick = {}

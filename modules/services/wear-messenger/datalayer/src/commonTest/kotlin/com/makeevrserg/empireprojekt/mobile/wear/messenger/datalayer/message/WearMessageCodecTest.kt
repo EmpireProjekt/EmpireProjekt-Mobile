@@ -23,10 +23,7 @@ class WearMessageCodecTest {
         val byteArray = codec.encode(namesMessage, names)
         val decoded = codec.decode(namesMessage, byteArray)
 
-        assertEquals(
-            expected = DecodedWearMessage(path = "/wear/names", value = names),
-            actual = decoded.getOrThrow()
-        )
+        assertEquals(expected = DecodedWearMessage(path = "/wear/names", value = names), actual = decoded.getOrThrow())
     }
 
     @Test
@@ -65,10 +62,7 @@ class WearMessageCodecTest {
 
         val encoded = codec.encode(STATUS_WEAR_MESSAGE, decoded.value).decodeToString()
 
-        assertEquals(
-            expected = Json.parseToJsonElement(legacyPayload),
-            actual = Json.parseToJsonElement(encoded)
-        )
+        assertEquals(expected = Json.parseToJsonElement(legacyPayload), actual = Json.parseToJsonElement(encoded))
     }
 
     @Test

@@ -77,10 +77,7 @@ private fun OptionSwitchPreviewSheet(
                 checked = checked,
                 isEnabled = isEnabled,
                 onCheckChange = {},
-                modifier = Modifier.padding(
-                    horizontal = 8.dp,
-                    vertical = 4.dp
-                )
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
             )
             OptionSeparatorComposable(Modifier.fillMaxWidth())
         }

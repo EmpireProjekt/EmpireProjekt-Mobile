@@ -12,8 +12,5 @@ fun PingScreenHostComposable(
     modifier: Modifier = Modifier
 ) {
     val model by pingComponent.model.collectAsState()
-    PingScreenComposable(
-        model = model,
-        modifier = modifier
-    )
+    PingScreenComposable(model = model, modifier = modifier)
 }

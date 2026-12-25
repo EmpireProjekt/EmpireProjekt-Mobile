@@ -2,11 +2,11 @@ package com.makeevrserg.empireprojekt.mobile.core.log.util
 
 import android.util.Log
 
-internal fun writeLogcatError(tag: String, message: String, error: Throwable?) {
+internal fun writeLogcatError(tag: String, message: String, t: Throwable?) {
     Log.e(
         tag,
         message,
-        error
+        t
     )
 }
 

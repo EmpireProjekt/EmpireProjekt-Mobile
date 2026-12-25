@@ -86,10 +86,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         debug {
             isDebuggable = true
@@ -129,7 +126,7 @@ dependencies {
     implementation(libs.androidx.lifecycle.service)
     implementation(libs.androidx.splash)
     implementation(libs.androidx.work.runtime)
-    implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.work.ktx.runtime)
     implementation(libs.decompose.compose)
     implementation(libs.decompose.core)
     implementation(libs.google.auth)

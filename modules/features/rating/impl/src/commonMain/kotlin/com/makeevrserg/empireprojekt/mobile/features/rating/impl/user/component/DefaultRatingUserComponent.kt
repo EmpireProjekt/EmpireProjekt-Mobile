@@ -6,12 +6,10 @@ import com.makeevrserg.empireprojekt.mobile.features.rating.api.user.component.R
 
 internal class DefaultRatingUserComponent(
     componentContext: ComponentContext,
-    createRatingUserFeature: () -> RatingUserFeature
+    ratingUserFeatureFactory: RatingUserFeature.Factory
 ) : RatingUserComponent,
     ComponentContext by componentContext {
-    private val ratingUserFeature = instanceKeeper.getOrCreate {
-        createRatingUserFeature.invoke()
-    }
+    private val ratingUserFeature = instanceKeeper.getOrCreate { ratingUserFeatureFactory.invoke() }
 
     override val model = ratingUserFeature.model
 

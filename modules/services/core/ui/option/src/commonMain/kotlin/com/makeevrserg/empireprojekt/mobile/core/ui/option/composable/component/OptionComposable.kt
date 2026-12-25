@@ -52,10 +52,7 @@ private fun OptionComposablePreviewSheet(text: String, infoText: String?) {
                 text = text,
                 infoText = infoText,
                 onClick = {},
-                modifier = Modifier.padding(
-                    horizontal = 8.dp,
-                    vertical = 4.dp
-                ),
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                 end = { Text("Hello!") }
             )
             OptionSeparatorComposable(Modifier.fillMaxWidth())

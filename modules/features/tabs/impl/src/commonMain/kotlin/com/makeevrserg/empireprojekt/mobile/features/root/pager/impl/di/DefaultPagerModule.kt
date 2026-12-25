@@ -10,7 +10,7 @@ import com.makeevrserg.empireprojekt.mobile.services.core.di.CoreModule
 class DefaultPagerModule(
     private val coreModule: CoreModule
 ) : PagerModule {
-    override fun createPagerComponent(componentContext: ComponentContext): PagerComponent {
+    override fun buildPagerComponent(componentContext: ComponentContext): PagerComponent {
         return DefaultPagerComponent(
             componentContext = componentContext,
             lastBottomItemRepository = KrateLastBottomItemRepository(coreModule.settings),

@@ -22,8 +22,5 @@ internal fun Material2ThemeAdaptComposable(colors: AstraColors, content: @Compos
         onSurface = colors.surface.primary,
         onError = colors.surface.onPrimary,
     )
-    MaterialTheme(
-        colors = materialColors,
-        content = content
-    )
+    MaterialTheme(colors = materialColors, content = content)
 }

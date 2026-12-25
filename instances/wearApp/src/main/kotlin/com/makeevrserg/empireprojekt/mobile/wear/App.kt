@@ -17,9 +17,7 @@ class App : Application(), WearMessengerApplication {
 
     override fun onCreate() {
         super.onCreate()
-        wearRootModule.coreModule.platformConfiguration = DefaultAndroidPlatformConfiguration(
-            applicationContext
-        )
+        wearRootModule.coreModule.platformConfiguration = DefaultAndroidPlatformConfiguration(applicationContext)
     }
 
     companion object {

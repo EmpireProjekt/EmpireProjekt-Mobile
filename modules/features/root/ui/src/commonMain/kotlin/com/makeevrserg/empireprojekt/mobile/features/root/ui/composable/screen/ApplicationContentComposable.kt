@@ -48,10 +48,7 @@ private fun RootSplashComposable(
     child: Splash,
     rootScreenComponent: RootScreenComponent
 ) {
-    SplashScreenHostComposable(
-        rootRouter = rootScreenComponent,
-        splashComponent = child.splashComponent
-    )
+    SplashScreenHostComposable(rootRouter = rootScreenComponent, splashComponent = child.splashComponent)
 }
 
 @Composable
@@ -59,10 +56,7 @@ private fun RootRatingUserComposable(
     child: RatingUser,
     rootScreenComponent: RootScreenComponent
 ) {
-    RatingUserScreenHostComposable(
-        ratingUserComponent = child.ratingUserComponent,
-        popComponent = rootScreenComponent
-    )
+    RatingUserScreenHostComposable(ratingUserComponent = child.ratingUserComponent, popComponent = rootScreenComponent)
 }
 
 @Composable
@@ -81,10 +75,7 @@ private fun RootTownsComposable(
     child: Towns,
     rootScreenComponent: RootScreenComponent
 ) {
-    TownsScreenHostComposable(
-        popComponent = rootScreenComponent,
-        townsComponent = child.townsComponent
-    )
+    TownsScreenHostComposable(popComponent = rootScreenComponent, townsComponent = child.townsComponent)
 }
 
 @Composable

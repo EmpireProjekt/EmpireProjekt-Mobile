@@ -20,14 +20,8 @@ fun FilterCardComposable(
 ) {
     Column(
         modifier = modifier
-            .astraCard(
-                color = MaterialTheme.colors.primary,
-                shape = RoundedCornerShape(AppTheme.dimens.XS)
-            )
-            .padding(
-                vertical = AppTheme.dimens.XS,
-                horizontal = AppTheme.dimens.S
-            ),
+            .astraCard(color = MaterialTheme.colors.primary, shape = RoundedCornerShape(AppTheme.dimens.XS))
+            .padding(vertical = AppTheme.dimens.XS, horizontal = AppTheme.dimens.S),
         verticalArrangement = Arrangement.spacedBy(AppTheme.dimens.XS)
     ) {
         val scope = FilterCardScope.Default(this)

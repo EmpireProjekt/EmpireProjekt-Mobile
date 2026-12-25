@@ -5,7 +5,6 @@ import com.makeevrserg.empireprojekt.mobile.wear.messenger.api.message.model.Dec
 import com.makeevrserg.empireprojekt.mobile.wear.messenger.api.message.model.WearMessage
 import com.makeevrserg.empireprojekt.mobile.wear.messenger.ping.fake.FakeClock
 import com.makeevrserg.empireprojekt.mobile.wear.messenger.ping.model.PingState
-import com.makeevrserg.empireprojekt.mobile.wear.messenger.ping.util.PING_TIMEOUT
 import com.makeevrserg.empireprojekt.mobile.wear.messenger.ping.util.PING_WEAR_MESSAGE
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -90,10 +89,10 @@ class PingFeatureTest {
             runCurrent()
             sendPing()
             runCurrent()
-            val timedOutAt = start.plus(PING_TIMEOUT)
+            val timedOutAt = start.plus(PingFeature.PING_TIMEOUT)
             clock.now = timedOutAt
 
-            advanceTimeBy(PING_TIMEOUT.plus(1.seconds))
+            advanceTimeBy(PingFeature.PING_TIMEOUT.plus(1.seconds))
 
             val state = assertIs<PingState.NotConnected>(pingFeature.model.value)
             assertEquals(expected = timedOutAt, actual = state.timestamp)
@@ -109,10 +108,10 @@ class PingFeatureTest {
             sendPing()
             runCurrent()
 
-            advanceTimeBy(PING_TIMEOUT.minus(1.seconds))
+            advanceTimeBy(PingFeature.PING_TIMEOUT.minus(1.seconds))
             sendPing()
             runCurrent()
-            advanceTimeBy(PING_TIMEOUT.minus(1.seconds))
+            advanceTimeBy(PingFeature.PING_TIMEOUT.minus(1.seconds))
 
             assertIs<PingState.Connected>(pingFeature.model.value)
             pingFeature.cancel()

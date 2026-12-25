@@ -13,14 +13,14 @@ class DefaultRatingUserModule(
     private val ratingRepository: RatingRepository,
     private val coreModule: CoreModule
 ) : RatingUserModule {
-    override fun createRatingUserComponent(
+    override fun buildRatingUserComponent(
         componentContext: ComponentContext,
         userId: RatingUserId,
         userName: String
     ): RatingUserComponent {
         return DefaultRatingUserComponent(
             componentContext = componentContext,
-            createRatingUserFeature = {
+            ratingUserFeatureFactory = RatingUserFeature.Factory {
                 RatingUserFeature(
                     userId = userId,
                     userName = userName,

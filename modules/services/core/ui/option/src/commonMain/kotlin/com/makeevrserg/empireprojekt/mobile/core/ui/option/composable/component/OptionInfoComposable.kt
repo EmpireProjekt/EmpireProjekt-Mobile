@@ -60,10 +60,7 @@ private fun OptionInfoPreviewSheet(text: String, infoText: String?) {
                 text = text,
                 infoText = infoText,
                 endText = PREVIEW_TEXT,
-                modifier = Modifier.padding(
-                    horizontal = 8.dp,
-                    vertical = 4.dp
-                )
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
             )
             OptionSeparatorComposable(Modifier.fillMaxWidth())
         }

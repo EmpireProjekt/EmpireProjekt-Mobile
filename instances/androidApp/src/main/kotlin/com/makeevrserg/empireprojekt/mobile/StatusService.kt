@@ -1,6 +1,5 @@
 package com.makeevrserg.empireprojekt.mobile
 
-import android.app.Notification
 import android.app.PendingIntent
 import android.content.Intent
 import android.content.pm.ServiceInfo
@@ -18,7 +17,7 @@ import androidx.work.OneTimeWorkRequest
 import androidx.work.WorkManager
 import com.makeevrserg.empireprojekt.mobile.App.Companion.asEmpireApp
 import com.makeevrserg.empireprojekt.mobile.modules.services.core.resources.R
-import com.makeevrserg.empireprojekt.mobile.wear.messenger.ping.util.PING_INTERVAL
+import com.makeevrserg.empireprojekt.mobile.wear.messenger.ping.component.PingFeature
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -26,7 +25,12 @@ import kotlinx.coroutines.launch
 
 class StatusService : LifecycleService() {
     private val dispatcher by lazy {
-        application.asEmpireApp().rootModule.coreModule.dispatchers.IO
+        application
+            .asEmpireApp()
+            .rootModule
+            .coreModule
+            .dispatchers
+            .IO
     }
     private val intentOpen by lazy {
         PendingIntent.getActivity(
@@ -51,47 +55,43 @@ class StatusService : LifecycleService() {
         instanceWorkManager.enqueue(request)
     }
 
-    private fun initPingWork() {
-        lifecycleScope.launch(dispatcher) {
-            while (isActive) {
-                delay(PING_INTERVAL)
-                startWork(PingWorker::class.java)
+    override fun onStartCommand(
+        intent: Intent?,
+        flags: Int,
+        startId: Int
+    ): Int {
+        super.onStartCommand(
+            intent,
+            flags,
+            startId
+        )
+        Log.d(TAG, "onStartCommand: ")
+        if (intent?.action == ACTION_STOP) {
+            lifecycleScope.launch {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                    stopForeground(STOP_FOREGROUND_REMOVE)
+                }
+                stopSelf()
             }
         }
+        return START_STICKY
     }
 
-    private fun initStatusWork() {
-        lifecycleScope.launch(dispatcher) {
-            while (isActive) {
-                delay(CheckStatusWork.DELAY)
-                startWork(CheckStatusWork::class.java)
-            }
-        }
-    }
-
-    private fun createNotificationChannel() {
+    override fun onCreate() {
+        Log.d(TAG, "onCreate: ")
         NotificationManagerCompat.from(applicationContext).createNotificationChannel(
             NotificationChannelCompat.Builder(CHANNEL_ID, NotificationManagerCompat.IMPORTANCE_MIN)
                 .setName("Connection status")
                 .build()
         )
-    }
-
-    private fun createNotification(): Notification {
-        createNotificationChannel()
         // Make sure we are foreground.
-        return NotificationCompat.Builder(applicationContext, CHANNEL_ID)
+        val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
             .setContentTitle("Empire Wear")
             .setContentText("Wear sync is running")
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .setSmallIcon(R.drawable.img_splash)
             .setColor(Color.TRANSPARENT)
-            .setLargeIcon(
-                BitmapFactory.decodeResource(
-                    applicationContext.resources,
-                    R.drawable.img_splash
-                )
-            )
+            .setLargeIcon(BitmapFactory.decodeResource(applicationContext.resources, R.drawable.img_splash))
             .setContentIntent(intentOpen)
             .setDeleteIntent(intentStop)
             .addAction(
@@ -106,10 +106,6 @@ class StatusService : LifecycleService() {
             .setLocalOnly(true)
             .setShowWhen(false)
             .build()
-    }
-
-    private fun startNotification() {
-        val notification = createNotification()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(
                 SERVICE_ID,
@@ -119,39 +115,18 @@ class StatusService : LifecycleService() {
         } else {
             startForeground(SERVICE_ID, notification)
         }
-    }
-
-    private fun stopSelfInternal() {
-        lifecycleScope.launch {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                stopForeground(STOP_FOREGROUND_REMOVE)
+        lifecycleScope.launch(dispatcher) {
+            while (isActive) {
+                delay(CheckStatusWork.DELAY)
+                startWork(CheckStatusWork::class.java)
             }
-            stopSelf()
         }
-    }
-
-    override fun onStartCommand(
-        intent: Intent?,
-        flags: Int,
-        startId: Int
-    ): Int {
-        super.onStartCommand(
-            intent,
-            flags,
-            startId
-        )
-        Log.d(TAG, "onStartCommand: ")
-        if (intent?.action == ACTION_STOP) {
-            stopSelfInternal()
+        lifecycleScope.launch(dispatcher) {
+            while (isActive) {
+                delay(PingFeature.PING_INTERVAL)
+                startWork(PingWorker::class.java)
+            }
         }
-        return START_STICKY
-    }
-
-    override fun onCreate() {
-        Log.d(TAG, "onCreate: ")
-        startNotification()
-        initStatusWork()
-        initPingWork()
         super.onCreate()
     }
 

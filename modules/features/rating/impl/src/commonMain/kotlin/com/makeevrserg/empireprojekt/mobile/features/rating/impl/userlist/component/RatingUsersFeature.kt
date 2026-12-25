@@ -39,10 +39,9 @@ internal class RatingUsersFeature(
                         size = 10,
                         body = filterProvider.filterStateFlow.value
                     ).data
-                }.propagateCancellationException()
-                    .onFailure { error ->
-                        logger.error(error) { "Failed to load rating users page ${pagingState.pageContext.page}" }
-                    }
+                }.propagateCancellationException().onFailure { t ->
+                    logger.error(t) { "Failed to load rating users page ${pagingState.pageContext.page}" }
+                }
             }
         },
     )
@@ -63,10 +62,15 @@ internal class RatingUsersFeature(
             .flowOn(dispatchers.IO)
             .onEach {
                 pagingCollector.resetAndLoadNextPage()
-            }.launchIn(this)
+            }
+            .launchIn(this)
     }
 
     interface FilterProvider {
         val filterStateFlow: StateFlow<RatingsFilter>
+    }
+
+    fun interface Factory {
+        operator fun invoke(filterProvider: FilterProvider): RatingUsersFeature
     }
 }

@@ -14,7 +14,7 @@ actual class DefaultLogger actual constructor(tag: String) : Logger {
         writeLogcatError(
             tag = TAG,
             message = logMessage.invoke(),
-            error = null
+            t = null
         )
     }
 
@@ -22,7 +22,7 @@ actual class DefaultLogger actual constructor(tag: String) : Logger {
         writeLogcatError(
             tag = TAG,
             message = logMessage.invoke(),
-            error = error
+            t = error
         )
     }
 

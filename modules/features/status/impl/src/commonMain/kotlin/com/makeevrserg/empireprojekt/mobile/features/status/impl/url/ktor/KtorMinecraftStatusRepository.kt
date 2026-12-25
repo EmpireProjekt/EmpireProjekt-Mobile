@@ -13,13 +13,12 @@ internal class KtorMinecraftStatusRepository(
     private val dispatchers: KotlinDispatchers
 ) : UrlStatusRepository {
 
-    override suspend fun isActive(): Result<Boolean> {
+    override suspend fun fetchActivity(): Result<Boolean> {
         return runCatching {
             val request = withContext(dispatchers.IO) {
                 httpClient.get("https://api.minetools.eu/ping/play.empireprojekt.ru")
             }
             request.body<MinecraftStatusResponse>()
-        }.propagateCancellationException()
-            .map { true }
+        }.propagateCancellationException().map { true }
     }
 }

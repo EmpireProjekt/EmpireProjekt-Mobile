@@ -10,6 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import ru.astrainteractive.klibs.mikro.core.util.tryCast
 
 internal class PingListenerService : WearableListenerService() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -19,15 +20,12 @@ internal class PingListenerService : WearableListenerService() {
             Log.d(TAG, "receivePingMessage: can't handle message ${messageEvent.path}")
             return
         }
-        val wearMessengerApplication = application as? WearMessengerApplication
+        val wearMessengerApplication = application.tryCast<WearMessengerApplication>()
         if (wearMessengerApplication == null) {
             Log.e(TAG, "receivePingMessage: the application does not receive wear messages")
             return
         }
-        wearMessengerApplication.wearMessageConsumer.consume(
-            message = PING_WEAR_MESSAGE,
-            byteArray = messageEvent.data
-        )
+        wearMessengerApplication.wearMessageConsumer.consume(message = PING_WEAR_MESSAGE, byteArray = messageEvent.data)
     }
 
     override fun onMessageReceived(messageEvent: MessageEvent) {

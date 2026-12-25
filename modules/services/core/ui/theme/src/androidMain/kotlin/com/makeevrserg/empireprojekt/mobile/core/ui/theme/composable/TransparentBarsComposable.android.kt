@@ -9,9 +9,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.view.WindowInsetsControllerCompat
+import ru.astrainteractive.klibs.mikro.core.util.tryCast
 
 private fun findWindow(view: View): Window? {
-    val dialogWindow = (view.parent as? DialogWindowProvider)?.window
+    val dialogWindow = view.parent?.tryCast<DialogWindowProvider>()?.window
     if (dialogWindow != null) return dialogWindow
     var context = view.context
     while (context is ContextWrapper) {

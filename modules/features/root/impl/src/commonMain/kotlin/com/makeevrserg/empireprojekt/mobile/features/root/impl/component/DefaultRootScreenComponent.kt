@@ -31,7 +31,7 @@ internal class DefaultRootScreenComponent(
         handleBackButton = true,
         serializer = serializersModule.serializer(),
         childFactory = { configuration, childContext ->
-            rootComponentModule.createRootScreenChild(
+            rootComponentModule.buildRootScreenChild(
                 configuration = configuration,
                 componentContext = childContext,
                 rootRouter = this
@@ -40,10 +40,7 @@ internal class DefaultRootScreenComponent(
     )
 
     override val popModel: Value<PopComponent.Model> = childStack.map { stack ->
-        PopComponent.Model(
-            canPop = stack.backStack.isNotEmpty(),
-            popAction = ::pop
-        )
+        PopComponent.Model(canPop = stack.backStack.isNotEmpty(), onPopCallback = PopComponent.OnPopCallback(::pop))
     }
 
     override fun push(configuration: RootRouter.Configuration) {

@@ -64,9 +64,6 @@ internal fun IconTextChipComposable(
 @Composable
 private fun IconTextChipPreview() {
     AdaptThemeFadeComposable {
-        IconTextChipComposable(
-            text = "EmpireProjekt",
-            painter = MR.images.img_splash.asPainter()
-        )
+        IconTextChipComposable(text = "EmpireProjekt", painter = MR.images.img_splash.asPainter())
     }
 }

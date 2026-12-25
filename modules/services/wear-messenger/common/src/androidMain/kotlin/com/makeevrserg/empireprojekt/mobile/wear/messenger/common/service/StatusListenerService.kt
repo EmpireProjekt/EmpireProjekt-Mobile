@@ -10,6 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import ru.astrainteractive.klibs.mikro.core.util.tryCast
 
 internal class StatusListenerService : WearableListenerService() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -19,7 +20,7 @@ internal class StatusListenerService : WearableListenerService() {
             Log.d(TAG, "receiveStatusMessage: can't handle message ${messageEvent.path}")
             return
         }
-        val wearMessengerApplication = application as? WearMessengerApplication
+        val wearMessengerApplication = application.tryCast<WearMessengerApplication>()
         if (wearMessengerApplication == null) {
             Log.e(TAG, "receiveStatusMessage: the application does not receive wear messages")
             return

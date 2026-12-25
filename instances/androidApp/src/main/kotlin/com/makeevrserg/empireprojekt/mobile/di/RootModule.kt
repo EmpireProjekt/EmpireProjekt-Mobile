@@ -45,10 +45,7 @@ internal class RootModule {
                 ratingRepository = empireApiModule.ratingRepository,
                 coreModule = coreModule
             ),
-            townsModule = DefaultTownsModule(
-                townRepository = empireApiModule.townRepository,
-                coreModule = coreModule
-            ),
+            townsModule = DefaultTownsModule(townRepository = empireApiModule.townRepository, coreModule = coreModule),
             pagerModule = DefaultPagerModule(coreModule = coreModule),
             webViewModule = DefaultWebViewModule()
         )

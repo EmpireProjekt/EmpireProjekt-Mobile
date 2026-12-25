@@ -20,4 +20,8 @@ internal class FilterFeature(
         _state.update(block)
         ratingsFilterStorageValue.save(filterStateFlow.value.copy(query = ""))
     }
+
+    fun interface Factory {
+        operator fun invoke(): FilterFeature
+    }
 }

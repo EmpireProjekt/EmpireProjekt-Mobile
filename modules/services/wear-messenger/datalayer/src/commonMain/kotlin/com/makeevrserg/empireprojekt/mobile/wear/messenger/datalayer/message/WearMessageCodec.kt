@@ -16,7 +16,7 @@ internal class WearMessageCodec(
         return runCatching { json.decodeFromString(message.serializer, byteArray.decodeToString()) }
             .fold(
                 onSuccess = { value -> Result.success(DecodedWearMessage(path = message.path, value = value)) },
-                onFailure = { error -> Result.failure(WearMessageDecodeError(message.path, error)) }
+                onFailure = { t -> Result.failure(WearMessageDecodeError(message.path, t)) }
             )
     }
 }
