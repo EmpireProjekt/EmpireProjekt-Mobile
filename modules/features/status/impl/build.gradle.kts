@@ -31,8 +31,8 @@ kotlin {
                 implementation(libs.ktor.client.core)
                 implementation(libs.moko.resources.core)
                 implementation(libs.mvikotlin)
-                implementation(libs.mvikotlin.coroutines)
-                implementation(libs.mvikotlin.main)
+                implementation(libs.coroutines.mvikotlin)
+                implementation(libs.main.mvikotlin)
                 implementation(projects.modules.features.status.api)
                 implementation(projects.modules.services.core.common)
             }

@@ -18,7 +18,7 @@ google-services = "4.5.0"
 gradle-buildconfig = "6.1.0"
 horologist = "0.7.15"
 klibs-gradleplugin = "2.8.0"
-klibs-rules = "0.28.0"
+klibs-rules = "0.43.0"
 klibs-kstorage = "5.3.1"
 klibs-mikro = "1.28.1"
 klibs-paging = "2.11.1"
@@ -51,11 +51,11 @@ androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-mani
 androidx-compose-wear-foundation = { module = "androidx.wear.compose:compose-foundation", version.ref = "compose-wear" }
 androidx-compose-wear-material = { module = "androidx.wear.compose:compose-material", version.ref = "compose-wear" }
 androidx-core = { module = "androidx.core:core", version.ref = "androidx-core" }
-androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidx-core" }
+androidx-ktx-core = { module = "androidx.core:core-ktx", version.ref = "androidx-core" }
 androidx-lifecycle-service = { module = "androidx.lifecycle:lifecycle-service" }
 androidx-splash = { module = "androidx.core:core-splashscreen", version.ref = "androidx-splash" }
 androidx-work-runtime = { module = "androidx.work:work-runtime", version.ref = "android-work" }
-androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "android-work" }
+androidx-work-ktx-runtime = { module = "androidx.work:work-runtime-ktx", version.ref = "android-work" }
 composables = { module = "com.composables:core", version.ref = "composables" }
 composeext-shimmer = { module = "com.valentinilk.shimmer:compose-shimmer", version.ref = "composeext-shimmer" }
 decompose-compose = { module = "com.arkivanov.decompose:extensions-compose", version.ref = "decompose" }
@@ -71,8 +71,8 @@ google-gms-services-gradle = { module = "com.google.gms:google-services", versio
 google-gms-services-wearable = { module = "com.google.android.gms:play-services-wearable" }
 google-horologist-compose-tools = { module = "com.google.android.horologist:horologist-compose-tools", version.ref = "horologist" }
 google-horologist-datalayer = { module = "com.google.android.horologist:horologist-datalayer", version.ref = "horologist" }
-google-horologist-datalayer-phone = { module = "com.google.android.horologist:horologist-datalayer-phone", version.ref = "horologist" }
-google-horologist-datalayer-watch = { module = "com.google.android.horologist:horologist-datalayer-watch", version.ref = "horologist" }
+google-horologist-phone-datalayer = { module = "com.google.android.horologist:horologist-datalayer-phone", version.ref = "horologist" }
+google-horologist-watch-datalayer = { module = "com.google.android.horologist:horologist-datalayer-watch", version.ref = "horologist" }
 google-horologist-tiles = { module = "com.google.android.horologist:horologist-tiles", version.ref = "horologist" }
 jetbrains-compose-foundation = { group = "org.jetbrains.compose.foundation", name = "foundation", version.ref = "kotlin-compose" }
 jetbrains-compose-material = { group = "org.jetbrains.compose.material", name = "material", version.ref = "kotlin-compose" }
@@ -82,7 +82,7 @@ jetbrains-compose-resources = { group = "org.jetbrains.compose.components", name
 jetbrains-compose-runtime = { group = "org.jetbrains.compose.runtime", name = "runtime", version.ref = "kotlin-compose" }
 jetbrains-compose-tooling = { group = "org.jetbrains.compose.ui", name = "ui-tooling", version.ref = "kotlin-compose" }
 jetbrains-compose-ui = { group = "org.jetbrains.compose.ui", name = "ui", version.ref = "kotlin-compose" }
-jetbrains-compose-ui-test = { group = "org.jetbrains.compose.ui", name = "ui-test", version.ref = "kotlin-compose" }
+jetbrains-compose-test-ui = { group = "org.jetbrains.compose.ui", name = "ui-test", version.ref = "kotlin-compose" }
 klibs-kstorage = { module = "ru.astrainteractive.klibs:kstorage", version.ref = "klibs-kstorage" }
 klibs-mikro-core = { module = "ru.astrainteractive.klibs:mikro-core", version.ref = "klibs-mikro" }
 klibs-mikro-extensions = { module = "ru.astrainteractive.klibs:mikro-extensions", version.ref = "klibs-mikro" }
@@ -106,8 +106,8 @@ moko-resources-compose = { module = "dev.icerock.moko:resources-compose", versio
 moko-resources-core = { module = "dev.icerock.moko:resources", version.ref = "moko-resources" }
 mppsettings = { module = "com.russhwolf:multiplatform-settings", version.ref = "mppsettings" }
 mvikotlin = { module = "com.arkivanov.mvikotlin:mvikotlin", version.ref = "mvikotlin" }
-mvikotlin-coroutines = { module = "com.arkivanov.mvikotlin:mvikotlin-extensions-coroutines", version.ref = "mvikotlin" }
-mvikotlin-main = { module = "com.arkivanov.mvikotlin:mvikotlin-main", version.ref = "mvikotlin" }
+coroutines-mvikotlin = { module = "com.arkivanov.mvikotlin:mvikotlin-extensions-coroutines", version.ref = "mvikotlin" }
+main-mvikotlin = { module = "com.arkivanov.mvikotlin:mvikotlin-main", version.ref = "mvikotlin" }
 placeholder = { module = "com.eygraber:compose-placeholder-material", version.ref = "placeholder" }
 tests-assertk = { module = "com.willowtreeapps.assertk:assertk", version.ref = "tests-assertk" }
 tests-espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "tests-espresso" }
@@ -116,9 +116,9 @@ tests-turbine = { module = "app.cash.turbine:turbine", version.ref = "tests-turb
 wear-complications-datasource-ktx = { module = "androidx.wear.watchface:watchface-complications-data-source-ktx", version.ref = "wear-complications" }
 wear-glance-tiles = { module = "androidx.glance:glance-wear-tiles", version.ref = "wear-glance-tiles" }
 wear-tiles = { module = "androidx.wear.tiles:tiles", version.ref = "wear-tiles" }
-wear-tiles-material = { module = "androidx.wear.tiles:tiles-material", version.ref = "wear-tiles" }
-wear-tiles-tooling = { module = "androidx.wear.tiles:tiles-tooling", version.ref = "wear-tiles" }
-wear-tiles-tooling-preview = { module = "androidx.wear.tiles:tiles-tooling-preview", version.ref = "wear-tiles" }
+wear-material-tiles = { module = "androidx.wear.tiles:tiles-material", version.ref = "wear-tiles" }
+wear-tooling-tiles = { module = "androidx.wear.tiles:tiles-tooling", version.ref = "wear-tiles" }
+wear-preview-tooling-tiles = { module = "androidx.wear.tiles:tiles-tooling-preview", version.ref = "wear-tiles" }
 wear-tooling-preview = { module = "androidx.wear:wear-tooling-preview", version.ref = "wear-tooling-preview" }
 
 [plugins]
@@ -138,7 +138,7 @@ klibs-rules = { id = "ru.astrainteractive.klibs.rules.gradle.linter", version.re
 klibs-gradle-rootinfo = { id = "ru.astrainteractive.gradleplugin.rootinfo", version.ref = "klibs-gradleplugin" }
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin-version" }
 kotlin-compose = { id = "org.jetbrains.compose", version.ref = "kotlin-compose" }
-kotlin-compose-gradle = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin-version" }
+gradle-kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin-version" }
 kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin-version" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin-version" }
 moko-resources = { id = "dev.icerock.mobile.multiplatform-resources", version.ref = "moko-resources" }

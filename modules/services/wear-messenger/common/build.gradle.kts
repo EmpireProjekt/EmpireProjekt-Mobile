@@ -44,8 +44,8 @@ kotlin {
             implementation(libs.klibs.mikro.core)
             implementation(libs.moko.resources.core)
             implementation(libs.wear.tiles)
-            implementation(libs.wear.tiles.material)
-            implementation(libs.wear.tiles.tooling.preview)
+            implementation(libs.wear.material.tiles)
+            implementation(libs.wear.preview.tooling.tiles)
             implementation(libs.wear.tooling.preview)
             implementation(projects.modules.features.theme.api)
             implementation(projects.modules.services.core.resources)
@@ -64,8 +64,5 @@ kotlin {
 }
 
 tasks.withType<Test>().configureEach {
-    jvmArgs(
-        "--add-exports=java.base/jdk.internal.access=ALL-UNNAMED",
-        "--add-opens=java.base/java.io=ALL-UNNAMED"
-    )
+    jvmArgs("--add-exports=java.base/jdk.internal.access=ALL-UNNAMED", "--add-opens=java.base/java.io=ALL-UNNAMED")
 }
