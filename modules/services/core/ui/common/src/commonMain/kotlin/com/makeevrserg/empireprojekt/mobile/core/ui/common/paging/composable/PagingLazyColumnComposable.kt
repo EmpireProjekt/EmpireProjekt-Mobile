@@ -33,9 +33,7 @@ private fun LazyListState.OnEndReachedComposable(onLoadMore: () -> Unit) {
     val currentOnLoadMore by rememberUpdatedState(onLoadMore)
     val shouldLoadMore = remember {
         derivedStateOf {
-            val lastVisibleItem = layoutInfo.visibleItemsInfo
-                .lastOrNull()
-                ?: return@derivedStateOf true
+            val lastVisibleItem = layoutInfo.visibleItemsInfo.lastOrNull() ?: return@derivedStateOf true
             lastVisibleItem.index == layoutInfo.totalItemsCount - 1
         }
     }

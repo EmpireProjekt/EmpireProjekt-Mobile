@@ -73,9 +73,7 @@ fun AstraCenterAlignedTopAppBarComposable(
     CenterAlignedTopAppBar(
         modifier = modifier,
         actions = actions,
-        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-            containerColor = Color.Transparent,
-        ),
+        colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = Color.Transparent),
         title = title,
         navigationIcon = {
             onBackClick?.let { backClick ->

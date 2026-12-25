@@ -4,5 +4,5 @@ import com.arkivanov.decompose.ComponentContext
 import com.makeevrserg.empireprojekt.mobile.features.root.api.splash.component.SplashComponent
 
 interface SplashComponentModule {
-    fun createSplashComponent(componentContext: ComponentContext): SplashComponent
+    fun buildSplashComponent(componentContext: ComponentContext): SplashComponent
 }

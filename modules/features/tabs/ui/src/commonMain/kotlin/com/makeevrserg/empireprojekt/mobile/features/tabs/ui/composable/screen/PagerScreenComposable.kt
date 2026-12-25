@@ -25,9 +25,7 @@ internal fun PagerScreenComposable(
     onTabClick: (PagerBottomBarItem) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Box(
-        modifier = modifier.fillMaxSize(),
-    ) {
+    Box(modifier = modifier.fillMaxSize()) {
         Crossfade(
             targetState = selectedChild,
             modifier = Modifier.fillMaxWidth(),

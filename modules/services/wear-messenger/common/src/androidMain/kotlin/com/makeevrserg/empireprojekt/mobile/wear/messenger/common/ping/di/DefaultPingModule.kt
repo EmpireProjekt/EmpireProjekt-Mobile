@@ -13,16 +13,10 @@ class DefaultPingModule(
     clock: Clock
 ) : PingModule {
     private val pingFeature: PingFeature by lazy {
-        PingFeature(
-            wearMessageConsumer = wearMessageConsumer,
-            clock = clock
-        )
+        PingFeature(wearMessageConsumer = wearMessageConsumer, clock = clock)
     }
 
-    override fun createPingComponent(componentContext: ComponentContext): PingComponent {
-        return DefaultPingComponent(
-            componentContext = componentContext,
-            pingFeature = pingFeature
-        )
+    override fun buildPingComponent(componentContext: ComponentContext): PingComponent {
+        return DefaultPingComponent(componentContext = componentContext, pingFeature = pingFeature)
     }
 }

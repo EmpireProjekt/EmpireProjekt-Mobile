@@ -3,7 +3,6 @@ package com.makeevrserg.empireprojekt.mobile.wear.messenger.ping.component
 import com.makeevrserg.empireprojekt.mobile.wear.messenger.api.message.api.WearMessageConsumer
 import com.makeevrserg.empireprojekt.mobile.wear.messenger.api.message.model.DecodedWearMessage
 import com.makeevrserg.empireprojekt.mobile.wear.messenger.ping.model.PingState
-import com.makeevrserg.empireprojekt.mobile.wear.messenger.ping.util.PING_TIMEOUT
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -14,6 +13,8 @@ import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlin.time.Clock
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
 class PingFeature(
     private val wearMessageConsumer: WearMessageConsumer,
@@ -42,5 +43,10 @@ class PingFeature(
     init {
         launchPingJob()
         launchDebounceJob()
+    }
+
+    companion object {
+        val PING_INTERVAL: Duration = 5.seconds
+        val PING_TIMEOUT: Duration = 20.seconds
     }
 }

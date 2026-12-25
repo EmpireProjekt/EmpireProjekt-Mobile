@@ -19,32 +19,28 @@ internal class DataLayerWearMessageProducer(
     private val codec: WearMessageCodec
 ) : WearMessageProducer {
 
-    private suspend fun sendToConnectedNodes(path: String, byteArray: ByteArray) {
-        coroutineScope {
-            val nodes = wearDataLayerRegistry.nodeClient.connectedNodes.await()
-            Log.d(TAG, "produce: found ${nodes.size} nodes")
-            nodes.map { node ->
-                async {
-                    messageClient.sendMessage(
-                        node.id,
-                        path,
-                        byteArray
-                    )
-                }
-            }.awaitAll()
-        }
-    }
-
     override suspend fun <T> produce(message: WearMessage<T>, value: T) {
         val byteArray = codec.encode(message, value)
         try {
-            sendToConnectedNodes(message.path, byteArray)
+            coroutineScope {
+                val nodes = wearDataLayerRegistry.nodeClient.connectedNodes.await()
+                Log.d(TAG, "produce: found ${nodes.size} nodes")
+                nodes.map { node ->
+                    async {
+                        messageClient.sendMessage(
+                            node.id,
+                            message.path,
+                            byteArray
+                        )
+                    }
+                }.awaitAll()
+            }
             Log.d(TAG, "produce: message sent ${message.path}")
-        } catch (error: ApiException) {
+        } catch (t: ApiException) {
             Log.e(
                 TAG,
                 "produce: failed to send message ${message.path}",
-                error
+                t
             )
         }
     }

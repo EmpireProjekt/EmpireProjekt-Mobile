@@ -77,12 +77,7 @@ internal fun PagerBottomBarComposable(
     onTabClick: (PagerBottomBarItem) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val items = remember {
-        listOf(
-            PagerBottomBarItem.Menu,
-            PagerBottomBarItem.Map
-        )
-    }
+    val items = remember { listOf(PagerBottomBarItem.Menu, PagerBottomBarItem.Map) }
     Row(
         modifier
             .wrapContentWidth()

@@ -101,10 +101,7 @@ internal fun RatingUserWidgetComposable(
             OptionInfoComposable(
                 text = RR.strings.rating_last_updated_label.asComposableString(),
                 endText = remember {
-                    timeFormatter.format(
-                        instant = time,
-                        format = "dd.MM.yyyy HH:mm"
-                    )
+                    timeFormatter.format(instant = time, format = "dd.MM.yyyy HH:mm")
                 },
                 modifier = Modifier
                     .fillMaxWidth()

@@ -40,9 +40,6 @@ internal fun AstraChipComposable(
 @Composable
 private fun AstraChipPreview() {
     AdaptThemeFadeComposable {
-        AstraChipComposable(
-            label = { Text(text = "EmpireProjekt") },
-            onClick = {}
-        )
+        AstraChipComposable(label = { Text(text = "EmpireProjekt") }, onClick = {})
     }
 }

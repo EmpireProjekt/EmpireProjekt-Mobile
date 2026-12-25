@@ -15,16 +15,11 @@ class PingWorker(
     private val app: App
         get() = applicationContext.asEmpireApp()
 
-    private suspend fun sendPing() {
-        app.wearMessengerModule.wearMessageProducer.produce(
-            message = PING_WEAR_MESSAGE,
-            value = 0.toByte()
-        )
-    }
-
     override suspend fun doWork(): Result {
         return coroutineScope {
-            launch { sendPing() }
+            launch {
+                app.wearMessengerModule.wearMessageProducer.produce(message = PING_WEAR_MESSAGE, value = 0.toByte())
+            }
             Result.success()
         }
     }

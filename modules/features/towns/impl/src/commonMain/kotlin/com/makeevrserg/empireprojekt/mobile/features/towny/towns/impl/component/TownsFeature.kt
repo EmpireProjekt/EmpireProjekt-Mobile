@@ -47,4 +47,8 @@ internal class TownsFeature(
             pagingCollector.resetAndLoadNextPage()
         }
     }
+
+    fun interface Factory {
+        operator fun invoke(): TownsFeature
+    }
 }

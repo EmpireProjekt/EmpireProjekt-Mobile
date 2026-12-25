@@ -39,10 +39,7 @@ internal fun ThemeChipComposable(
 @Composable
 private fun ThemeChipDarkPreview() {
     AdaptThemeFadeComposable(composeTheme = ComposeTheme.DARK) {
-        ThemeChipComposable(
-            theme = Theme.DARK,
-            onClick = {}
-        )
+        ThemeChipComposable(theme = Theme.DARK, onClick = {})
     }
 }
 
@@ -50,9 +47,6 @@ private fun ThemeChipDarkPreview() {
 @Composable
 private fun ThemeChipLightPreview() {
     AdaptThemeFadeComposable(composeTheme = ComposeTheme.LIGHT) {
-        ThemeChipComposable(
-            theme = Theme.LIGHT,
-            onClick = {}
-        )
+        ThemeChipComposable(theme = Theme.LIGHT, onClick = {})
     }
 }

@@ -45,20 +45,14 @@ internal fun MainScreenComposable(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Spacer(modifier = Modifier.height(AppTheme.dimens.S))
-            ThemeChipComposable(
-                theme = theme,
-                onClick = onThemeClick
-            )
+            ThemeChipComposable(theme = theme, onClick = onThemeClick)
             Spacer(modifier = Modifier.height(AppTheme.dimens.S))
             NavChipComposable(
                 text = MR.strings.wear_main_statuses_action.asComposableString(),
                 onClick = onOpenStatusesClick
             )
             Spacer(modifier = Modifier.height(AppTheme.dimens.S))
-            NavChipComposable(
-                text = MR.strings.wear_main_ping_action.asComposableString(),
-                onClick = onOpenPingClick
-            )
+            NavChipComposable(text = MR.strings.wear_main_ping_action.asComposableString(), onClick = onOpenPingClick)
         }
     }
 }

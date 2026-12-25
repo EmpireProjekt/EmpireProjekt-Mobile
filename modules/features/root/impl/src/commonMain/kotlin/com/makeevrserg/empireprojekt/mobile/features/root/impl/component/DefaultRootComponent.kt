@@ -10,7 +10,7 @@ internal class DefaultRootComponent(
     componentContext: ComponentContext,
     rootComponentModule: RootComponentModule
 ) : RootComponent, ComponentContext by componentContext {
-    override val rootScreenComponent: RootScreenComponent = rootComponentModule.createRootScreenComponent(
+    override val rootScreenComponent: RootScreenComponent = rootComponentModule.buildRootScreenComponent(
         componentContext = childContext("RootScreenComponent")
     )
 }

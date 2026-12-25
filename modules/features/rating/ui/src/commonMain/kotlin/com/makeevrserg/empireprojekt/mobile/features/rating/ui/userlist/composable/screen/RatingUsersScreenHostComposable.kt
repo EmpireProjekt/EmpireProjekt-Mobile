@@ -5,7 +5,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import com.arkivanov.decompose.extensions.compose.subscribeAsState
-import com.makeevrserg.empireprojekt.mobile.features.rating.api.model.RatingUserId
 import com.makeevrserg.empireprojekt.mobile.features.rating.api.userlist.component.RatingUsersComponent
 import com.makeevrserg.empireprojekt.mobile.services.core.navigation.component.PopComponent
 import kotlinx.coroutines.Dispatchers
@@ -26,10 +25,7 @@ fun RatingUsersScreenHostComposable(
         onLastUpdateSortClick = ratingUsersComponent::nextLastUpdateSort,
         onRatingSortClick = ratingUsersComponent::nextRatingSort,
         onUserClick = { ratingUserModel ->
-            ratingUsersComponent.showUserRatings(
-                RatingUserId(ratingUserModel.id),
-                ratingUserModel.minecraftName
-            )
+            ratingUsersComponent.showUserRatings(ratingUserModel.id, ratingUserModel.minecraftName)
         },
         onLoadNextPage = ratingUsersComponent::loadNextPage,
         onReset = ratingUsersComponent::reset,

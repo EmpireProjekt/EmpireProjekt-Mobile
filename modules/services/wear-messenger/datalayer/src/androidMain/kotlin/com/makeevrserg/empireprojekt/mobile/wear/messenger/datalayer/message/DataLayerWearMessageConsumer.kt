@@ -15,11 +15,11 @@ internal class DataLayerWearMessageConsumer(
     override val messagesFlow: Flow<DecodedWearMessage<*>> = messageChannel.receiveAsFlow()
 
     override suspend fun <T> consume(message: WearMessage<T>, byteArray: ByteArray) {
-        val decodedWearMessage = codec.decode(message, byteArray).getOrElse { error ->
+        val decodedWearMessage = codec.decode(message, byteArray).getOrElse { t ->
             Log.e(
                 TAG,
                 "consume: could not publish message",
-                error
+                t
             )
             return
         }

@@ -30,10 +30,7 @@ interface WearMessengerModule {
 
         @OptIn(ExperimentalHorologistApi::class)
         private val wearDataLayerRegistry by lazy {
-            WearDataLayerRegistry.fromContext(
-                application = context,
-                coroutineScope = coroutineScope
-            )
+            WearDataLayerRegistry.fromContext(application = context, coroutineScope = coroutineScope)
         }
 
         @OptIn(ExperimentalHorologistApi::class)

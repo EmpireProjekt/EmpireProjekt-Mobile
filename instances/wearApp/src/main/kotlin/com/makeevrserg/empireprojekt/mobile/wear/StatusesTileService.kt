@@ -16,8 +16,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
-private const val RESOURCES_VERSION = "1"
-
 @OptIn(ExperimentalHorologistApi::class)
 class StatusesTileService : SuspendingTileService() {
 
@@ -49,7 +47,8 @@ class StatusesTileService : SuspendingTileService() {
                         ResourceBuilders.AndroidImageResourceByResId.Builder()
                             .setResourceId(R.drawable.ic_esmptelegram)
                             .build()
-                    ).build()
+                    )
+                    .build()
             )
             .build()
     }
@@ -61,22 +60,19 @@ class StatusesTileService : SuspendingTileService() {
         val state = wearStatusComponent.mergedState.value
         val layout = LayoutElementBuilders.Layout.Builder()
             .setRoot(
-                wearRootModule.wearStatusModule.mainTileRenderer.renderTile(
-                    state,
-                    requestParams.deviceConfiguration
-                )
+                wearRootModule.wearStatusModule.mainTileRenderer.renderTile(state, requestParams.deviceConfiguration)
             )
             .build()
-        val entry = TimelineBuilders.TimelineEntry.Builder()
-            .setLayout(layout)
-            .build()
-        val singleTileTimeline = TimelineBuilders.Timeline.Builder()
-            .addTimelineEntry(entry)
-            .build()
+        val entry = TimelineBuilders.TimelineEntry.Builder().setLayout(layout).build()
+        val singleTileTimeline = TimelineBuilders.Timeline.Builder().addTimelineEntry(entry).build()
         return TileBuilders.Tile.Builder()
             .setResourcesVersion(RESOURCES_VERSION)
             .setFreshnessIntervalMillis(1000L)
             .setTileTimeline(singleTileTimeline)
             .build()
+    }
+
+    companion object {
+        private const val RESOURCES_VERSION = "1"
     }
 }

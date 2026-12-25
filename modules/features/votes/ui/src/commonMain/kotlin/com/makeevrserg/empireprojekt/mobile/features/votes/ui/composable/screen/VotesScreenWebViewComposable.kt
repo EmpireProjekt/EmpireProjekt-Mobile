@@ -27,9 +27,6 @@ fun VotesScreenWebViewComposable(
             AstraCenterAlignedTopAppBarComposable(onBackClick = onPop)
         }
     ) { _ ->
-        AstraWebViewComposable(
-            url = url,
-            modifier = Modifier.fillMaxSize()
-        )
+        AstraWebViewComposable(url = url, modifier = Modifier.fillMaxSize())
     }
 }

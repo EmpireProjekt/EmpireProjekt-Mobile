@@ -34,28 +34,15 @@ fun ExpandableOptionComposable(
 ) {
     Box(
         modifier = modifier
-            .animateContentSize(
-                animationSpec = tween(
-                    durationMillis = 70,
-                    easing = LinearOutSlowInEasing
-                )
-            ),
+            .animateContentSize(animationSpec = tween(durationMillis = 70, easing = LinearOutSlowInEasing)),
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             header.invoke(this)
 
             AnimatedVisibility(
                 visible = isExpanded,
-                exit = fadeOut(
-                    tween(
-                        durationMillis = 100,
-                        easing = LinearOutSlowInEasing
-                    )
-                ) + shrinkVertically(
-                    tween(
-                        durationMillis = 200,
-                        easing = LinearOutSlowInEasing
-                    )
+                exit = fadeOut(tween(durationMillis = 100, easing = LinearOutSlowInEasing)) + shrinkVertically(
+                    tween(durationMillis = 200, easing = LinearOutSlowInEasing)
                 )
             ) {
                 content.invoke()

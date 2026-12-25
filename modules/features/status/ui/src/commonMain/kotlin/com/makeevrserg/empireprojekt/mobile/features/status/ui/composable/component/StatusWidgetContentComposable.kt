@@ -47,10 +47,7 @@ internal fun StatusWidgetContentComposable(
             .padding(vertical = AppTheme.dimens.S)
             .height(54.dp)
             .fillMaxWidth()
-            .astraCard(
-                color = MaterialTheme.colors.primary,
-                shape = RoundedCornerShape(AppTheme.dimens.XS)
-            )
+            .astraCard(color = MaterialTheme.colors.primary, shape = RoundedCornerShape(AppTheme.dimens.XS))
             .clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically
     ) {

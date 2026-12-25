@@ -2,6 +2,7 @@ package com.makeevrserg.empireprojekt.mobile.features.root.api.api
 
 import com.makeevrserg.empireprojekt.mobile.features.rating.api.model.RatingUserId
 import com.makeevrserg.empireprojekt.mobile.services.core.navigation.component.PopComponent
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 interface RootRouter : PopComponent {
@@ -27,9 +28,17 @@ interface RootRouter : PopComponent {
         data object Votes : Configuration
 
         @Serializable
-        data class WebView(val url: String) : Configuration
+        data class WebView(
+            @SerialName("url")
+            val url: String
+        ) : Configuration
 
         @Serializable
-        class RatingUser(val userId: RatingUserId, val userName: String) : Configuration
+        class RatingUser(
+            @SerialName("userId")
+            val userId: RatingUserId,
+            @SerialName("userName")
+            val userName: String
+        ) : Configuration
     }
 }

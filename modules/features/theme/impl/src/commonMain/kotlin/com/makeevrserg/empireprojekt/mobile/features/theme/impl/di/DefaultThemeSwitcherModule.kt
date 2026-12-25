@@ -9,9 +9,7 @@ import com.makeevrserg.empireprojekt.mobile.services.core.di.CoreModule
 class DefaultThemeSwitcherModule(coreModule: CoreModule) : ThemeSwitcherModule {
     override val themeSwitcherComponent: ThemeSwitcherComponent by lazy {
         DefaultThemeSwitcherComponent(
-            themeSwitcherRepository = KrateThemeSwitcherRepository(
-                settings = coreModule.settings
-            )
+            themeSwitcherRepository = KrateThemeSwitcherRepository(settings = coreModule.settings)
         )
     }
 }

@@ -6,7 +6,7 @@ import app.cash.turbine.test
 import com.arkivanov.mvikotlin.main.store.DefaultStoreFactory
 import com.makeevrserg.empireprojekt.mobile.features.status.api.url.model.UrlStatusState
 import com.makeevrserg.empireprojekt.mobile.features.status.impl.url.api.UrlStatusRepository
-import com.makeevrserg.empireprojekt.mobile.features.status.impl.url.mvikotlin.createUrlStatusStore
+import com.makeevrserg.empireprojekt.mobile.features.status.impl.url.mvikotlin.buildUrlStatusStore
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -23,14 +23,14 @@ import kotlin.test.assertEquals
 class UrlStatusComponentTest {
     private fun createUrlStatusComponent(block: () -> Boolean): DefaultUrlStatusComponent {
         val urlStatusRepository = object : UrlStatusRepository {
-            override suspend fun isActive(): Result<Boolean> {
+            override suspend fun fetchActivity(): Result<Boolean> {
                 delay(200L)
                 return runCatching { block.invoke() }.propagateCancellationException()
             }
         }
         return DefaultUrlStatusComponent(
             title = "TITLE",
-            urlStatusStore = createUrlStatusStore(
+            urlStatusStore = buildUrlStatusStore(
                 storeFactory = DefaultStoreFactory(),
                 urlStatusRepository = urlStatusRepository
             )

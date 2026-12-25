@@ -27,14 +27,11 @@ class DefaultRootComponentModule(
     private val webViewModule: WebViewModule
 ) : RootComponentModule {
 
-    override fun createRootComponent(componentContext: ComponentContext): RootComponent {
-        return DefaultRootComponent(
-            componentContext = componentContext,
-            rootComponentModule = this
-        )
+    override fun buildRootComponent(componentContext: ComponentContext): RootComponent {
+        return DefaultRootComponent(componentContext = componentContext, rootComponentModule = this)
     }
 
-    override fun createRootScreenComponent(componentContext: ComponentContext): RootScreenComponent {
+    override fun buildRootScreenComponent(componentContext: ComponentContext): RootScreenComponent {
         return DefaultRootScreenComponent(
             componentContext = componentContext,
             serializersModule = coreModule.jsonConfiguration.serializersModule,
@@ -42,20 +39,18 @@ class DefaultRootComponentModule(
         )
     }
 
-    override fun createRootScreenChild(
+    override fun buildRootScreenChild(
         configuration: RootRouter.Configuration,
         componentContext: ComponentContext,
         rootRouter: RootRouter
     ): RootScreenComponent.ScreenChild {
         return when (configuration) {
             RootRouter.Configuration.Splash -> RootScreenComponent.ScreenChild.Splash(
-                splashComponent = splashComponentModule.createSplashComponent(
-                    componentContext = componentContext
-                )
+                splashComponent = splashComponentModule.buildSplashComponent(componentContext = componentContext)
             )
 
             is RootRouter.Configuration.RatingUser -> RootScreenComponent.ScreenChild.RatingUser(
-                ratingUserComponent = ratingUserModule.createRatingUserComponent(
+                ratingUserComponent = ratingUserModule.buildRatingUserComponent(
                     componentContext = componentContext,
                     userId = configuration.userId,
                     userName = configuration.userName
@@ -63,13 +58,11 @@ class DefaultRootComponentModule(
             )
 
             RootRouter.Configuration.Pager -> RootScreenComponent.ScreenChild.Pager(
-                pagerComponent = pagerModule.createPagerComponent(
-                    componentContext = componentContext
-                )
+                pagerComponent = pagerModule.buildPagerComponent(componentContext = componentContext)
             )
 
             RootRouter.Configuration.RatingUsers -> RootScreenComponent.ScreenChild.RatingUsers(
-                ratingUsersComponent = ratingUsersModule.createRatingUsersComponent(
+                ratingUsersComponent = ratingUsersModule.buildRatingUsersComponent(
                     componentContext = componentContext,
                     onShowUserRatingsCallback = RatingUsersComponent.OnShowUserRatingsCallback { userId, userName ->
                         rootRouter.push(RootRouter.Configuration.RatingUser(userId, userName))
@@ -78,15 +71,13 @@ class DefaultRootComponentModule(
             )
 
             RootRouter.Configuration.Towns -> RootScreenComponent.ScreenChild.Towns(
-                townsComponent = townsModule.createTownsComponent(
-                    componentContext = componentContext
-                )
+                townsComponent = townsModule.buildTownsComponent(componentContext = componentContext)
             )
 
             RootRouter.Configuration.Votes -> RootScreenComponent.ScreenChild.Votes
 
             is RootRouter.Configuration.WebView -> RootScreenComponent.ScreenChild.WebView(
-                webViewComponent = webViewModule.createWebViewComponent(
+                webViewComponent = webViewModule.buildWebViewComponent(
                     componentContext = componentContext,
                     url = configuration.url,
                     onPopCallback = WebViewComponent.OnPopCallback(rootRouter::pop)

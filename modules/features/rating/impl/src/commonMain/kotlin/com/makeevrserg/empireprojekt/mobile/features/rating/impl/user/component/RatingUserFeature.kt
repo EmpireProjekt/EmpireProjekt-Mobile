@@ -63,4 +63,8 @@ internal class RatingUserFeature(
     init {
         reset()
     }
+
+    fun interface Factory {
+        operator fun invoke(): RatingUserFeature
+    }
 }

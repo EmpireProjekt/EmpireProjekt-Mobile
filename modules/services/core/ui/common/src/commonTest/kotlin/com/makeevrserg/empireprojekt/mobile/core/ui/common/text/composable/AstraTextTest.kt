@@ -42,7 +42,8 @@ class AstraTextTest {
 
             onNodeWithText("Empire").assertIsDisplayed()
             val layoutResults = mutableListOf<TextLayoutResult>()
-            onNodeWithText("Empire").fetchSemanticsNode()
+            onNodeWithText("Empire")
+                .fetchSemanticsNode()
                 .config[SemanticsActions.GetTextLayoutResult]
                 .action
                 ?.invoke(layoutResults)

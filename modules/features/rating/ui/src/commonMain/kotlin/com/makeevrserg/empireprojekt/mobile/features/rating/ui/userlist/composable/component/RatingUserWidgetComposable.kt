@@ -33,6 +33,7 @@ import com.makeevrserg.empireprojekt.mobile.core.ui.theme.composable.AdaptThemeF
 import com.makeevrserg.empireprojekt.mobile.core.ui.theme.model.ComposeTheme
 import com.makeevrserg.empireprojekt.mobile.core.ui.theme.theme.AppTheme
 import com.makeevrserg.empireprojekt.mobile.features.rating.api.model.RatingUser
+import com.makeevrserg.empireprojekt.mobile.features.rating.api.model.RatingUserId
 import com.makeevrserg.empireprojekt.mobile.rating.RR
 import com.makeevrserg.empireprojekt.mobile.rating.rating_last_updated_label
 import com.makeevrserg.empireprojekt.mobile.rating.rating_users_total_rating_label
@@ -57,10 +58,7 @@ internal fun RatingUserWidgetComposable(
         Column {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(
-                    vertical = AppTheme.dimens.XS,
-                    horizontal = AppTheme.dimens.S
-                ),
+                modifier = Modifier.padding(vertical = AppTheme.dimens.XS, horizontal = AppTheme.dimens.S),
                 horizontalArrangement = Arrangement.spacedBy(AppTheme.dimens.XS)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(AppTheme.dimens.XS)) {
@@ -128,7 +126,7 @@ private fun RatingUserWidgetPositivePreview() {
     AdaptThemeFadeComposable(composeTheme = ComposeTheme.DARK) {
         RatingUserWidgetComposable(
             model = RatingUser(
-                id = 1,
+                id = RatingUserId(1),
                 minecraftUUID = "uuid",
                 minecraftName = "name",
                 lastUpdated = 0,
@@ -146,7 +144,7 @@ private fun RatingUserWidgetNegativePreview() {
     AdaptThemeFadeComposable(composeTheme = ComposeTheme.DARK) {
         RatingUserWidgetComposable(
             model = RatingUser(
-                id = 2,
+                id = RatingUserId(2),
                 minecraftUUID = "uuid",
                 minecraftName = "name",
                 lastUpdated = 0,

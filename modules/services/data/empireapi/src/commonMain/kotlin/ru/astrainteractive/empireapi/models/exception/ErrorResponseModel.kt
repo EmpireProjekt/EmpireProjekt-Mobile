@@ -1,6 +1,10 @@
 package ru.astrainteractive.empireapi.models.exception
 
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-class ErrorResponseModel(val serverException: ServerException)
+class ErrorResponseModel(
+    @SerialName("serverException")
+    val serverException: ServerException
+)

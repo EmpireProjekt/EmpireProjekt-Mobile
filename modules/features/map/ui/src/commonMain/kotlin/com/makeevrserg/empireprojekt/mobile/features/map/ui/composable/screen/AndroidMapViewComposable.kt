@@ -11,9 +11,6 @@ fun AndroidMapViewComposable(modifier: Modifier = Modifier) {
         title = "КАРТА",
         modifier = modifier
     ) {
-        AstraWebViewComposable(
-            url = "https://map.astrainteractive.ru",
-            modifier = Modifier.weight(1f)
-        )
+        AstraWebViewComposable(url = "https://map.astrainteractive.ru", modifier = Modifier.weight(1f))
     }
 }

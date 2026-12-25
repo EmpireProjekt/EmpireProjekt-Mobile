@@ -8,17 +8,13 @@ import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.seconds
 
 internal class UrlStatusBootstrapper : CoroutineBootstrapper<Action>() {
-    private fun startPeriodicCheck() {
+    override fun invoke() {
         scope.launch {
             while (isActive) {
                 Action.CheckOnce(force = true).run(::dispatch)
                 delay(DELAY)
             }
         }
-    }
-
-    override fun invoke() {
-        startPeriodicCheck()
     }
 
     companion object {

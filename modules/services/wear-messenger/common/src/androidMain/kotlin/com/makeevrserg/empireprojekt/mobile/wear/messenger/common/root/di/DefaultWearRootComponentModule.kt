@@ -17,7 +17,7 @@ class DefaultWearRootComponentModule(
     private val pingModule: PingModule
 ) : WearRootComponentModule {
 
-    override fun createRootComponent(componentContext: ComponentContext): WearRootComponent {
+    override fun buildRootComponent(componentContext: ComponentContext): WearRootComponent {
         return DefaultWearRootComponent(
             componentContext = componentContext,
             serializersModule = serializersModule,
@@ -25,7 +25,7 @@ class DefaultWearRootComponentModule(
         )
     }
 
-    override fun createRootChild(
+    override fun buildRootChild(
         configuration: WearRootConfiguration,
         componentContext: ComponentContext
     ): WearRootComponent.Child {
@@ -35,7 +35,7 @@ class DefaultWearRootComponentModule(
             )
 
             WearRootConfiguration.Ping -> WearRootComponent.Child.Ping(
-                pingComponent = pingModule.createPingComponent(componentContext)
+                pingComponent = pingModule.buildPingComponent(componentContext)
             )
 
             WearRootConfiguration.Statuses -> WearRootComponent.Child.Statuses(

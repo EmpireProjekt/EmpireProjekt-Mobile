@@ -16,9 +16,7 @@ fun <C : Any> ModalDialogSlotComposable(
     if (instance == null) return
     Dialog(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(
-            usePlatformDefaultWidth = false,
-        ),
+        properties = DialogProperties(usePlatformDefaultWidth = false),
         content = {
             content.invoke(instance)
         }

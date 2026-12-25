@@ -37,10 +37,7 @@ internal class WearRootModule {
     }
 
     private val pingModule: PingModule by lazy {
-        DefaultPingModule(
-            wearMessageConsumer = wearMessengerModule.wearMessageConsumer,
-            clock = Clock.System
-        )
+        DefaultPingModule(wearMessageConsumer = wearMessengerModule.wearMessageConsumer, clock = Clock.System)
     }
 
     val wearRootComponentModule: WearRootComponentModule by lazy {

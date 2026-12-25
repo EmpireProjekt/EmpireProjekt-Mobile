@@ -12,8 +12,5 @@ fun StatusesScreenHostComposable(
     modifier: Modifier = Modifier
 ) {
     val mergedState by wearStatusComponent.mergedState.collectAsState()
-    StatusesScreenComposable(
-        model = mergedState,
-        modifier = modifier
-    )
+    StatusesScreenComposable(model = mergedState, modifier = modifier)
 }

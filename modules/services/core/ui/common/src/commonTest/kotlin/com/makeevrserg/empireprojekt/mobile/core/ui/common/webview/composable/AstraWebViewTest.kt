@@ -21,10 +21,7 @@ class AstraWebViewTest {
             val createdWebViews = mutableListOf<WebView>()
             setContent {
                 AdaptThemeFadeComposable {
-                    AstraWebViewComposable(
-                        url = PAGE_URL,
-                        onWebViewCreate = { webView -> createdWebViews += webView }
-                    )
+                    AstraWebViewComposable(url = PAGE_URL, onWebViewCreate = { webView -> createdWebViews += webView })
                 }
             }
             waitForIdle()

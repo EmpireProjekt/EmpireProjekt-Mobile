@@ -6,7 +6,7 @@ import com.makeevrserg.empireprojekt.mobile.features.webview.api.di.WebViewModul
 import com.makeevrserg.empireprojekt.mobile.features.webview.impl.component.DefaultWebViewComponent
 
 class DefaultWebViewModule : WebViewModule {
-    override fun createWebViewComponent(
+    override fun buildWebViewComponent(
         componentContext: ComponentContext,
         url: String,
         onPopCallback: WebViewComponent.OnPopCallback

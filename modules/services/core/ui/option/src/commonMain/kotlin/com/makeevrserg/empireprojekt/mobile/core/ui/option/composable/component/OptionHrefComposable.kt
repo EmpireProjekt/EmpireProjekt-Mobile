@@ -139,10 +139,7 @@ private fun OptionHrefPreviewSheet(
                 endText = endText,
                 isActive = isActive,
                 onClick = {},
-                modifier = Modifier.padding(
-                    horizontal = 8.dp,
-                    vertical = 4.dp
-                )
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
             )
             OptionSeparatorComposable(Modifier.fillMaxWidth())
         }

@@ -10,7 +10,7 @@ import com.makeevrserg.empireprojekt.mobile.services.core.di.CoreModule
 class DefaultSplashComponentModule(
     private val coreModule: CoreModule
 ) : SplashComponentModule {
-    override fun createSplashComponent(componentContext: ComponentContext): SplashComponent {
+    override fun buildSplashComponent(componentContext: ComponentContext): SplashComponent {
         return DefaultSplashComponent(
             context = componentContext,
             mainScope = coreModule.mainScope,

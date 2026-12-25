@@ -6,11 +6,11 @@ import com.makeevrserg.empireprojekt.mobile.features.root.api.component.RootComp
 import com.makeevrserg.empireprojekt.mobile.features.root.api.component.RootScreenComponent
 
 interface RootComponentModule {
-    fun createRootComponent(componentContext: ComponentContext): RootComponent
+    fun buildRootComponent(componentContext: ComponentContext): RootComponent
 
-    fun createRootScreenComponent(componentContext: ComponentContext): RootScreenComponent
+    fun buildRootScreenComponent(componentContext: ComponentContext): RootScreenComponent
 
-    fun createRootScreenChild(
+    fun buildRootScreenChild(
         configuration: RootRouter.Configuration,
         componentContext: ComponentContext,
         rootRouter: RootRouter

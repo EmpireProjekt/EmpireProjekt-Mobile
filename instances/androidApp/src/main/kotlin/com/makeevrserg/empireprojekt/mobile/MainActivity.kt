@@ -61,7 +61,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         launchStatusService()
         val componentContext = defaultComponentContext()
-        val rootComponent = rootModule.rootComponentModule.createRootComponent(componentContext)
+        val rootComponent = rootModule.rootComponentModule.buildRootComponent(componentContext)
         setContent {
             ApplicationTheme(rootModule.themeSwitcherModule.themeSwitcherComponent) {
                 ApplicationContentComposable(

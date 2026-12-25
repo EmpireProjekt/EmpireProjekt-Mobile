@@ -13,11 +13,9 @@ internal class KtorUrlStatusRepository(
     private val httpClient: HttpClient,
     private val dispatchers: KotlinDispatchers
 ) : UrlStatusRepository {
-    override suspend fun isActive(): Result<Boolean> {
+    override suspend fun fetchActivity(): Result<Boolean> {
         return runCatching {
-            val request = withContext(dispatchers.IO) {
-                httpClient.get(url)
-            }
+            val request = withContext(dispatchers.IO) { httpClient.get(url) }
             request.status == HttpStatusCode.OK
         }.propagateCancellationException()
     }
